@@ -1,0 +1,96 @@
+---
+// Trade pipeline + volume anomaly: an illustration of the ION work, with simulated numbers.
+const stages = ['Inbound', 'Dispatcher', 'Rule engine', 'Enrich', 'Booked'];
+---
+<div class="demo tf" data-tradefloor>
+  <div class="demo-head"><span><b>Live</b> · trade pipeline (simulated)</span><span data-rate>0 trades/sec</span></div>
+  <div class="demo-body">
+    <div class="pipe">
+      <canvas aria-hidden="true"></canvas>
+      <ol>{stages.map((s) => <li>{s}</li>)}</ol>
+    </div>
+    <div class="vol">
+      <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-label="Trade volume over the last minute">
+        <polyline data-line fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline>
+      </svg>
+      <div class="side">
+        <p class="kv" data-alert>Volume normal across clients</p>
+        <button class="opt" type="button" data-spike>Inject a volume spike</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .pipe { position: relative; height: 120px; }
+  .pipe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pipe ol { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; }
+  .pipe li { font: 500 11px/1.2 var(--mono); color: var(--muted); text-align: center; padding-top: 8px; border-left: 1px dashed var(--line-2); height: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; }
+  .pipe li:first-child { border-left: 0; }
+  .vol { display: grid; grid-template-columns: 1fr 230px; gap: 18px; align-items: center; margin-top: 18px; }
+  .vol svg { width: 100%; height: 64px; color: var(--accent); background: var(--panel); border-radius: var(--r-sm); border: 1px solid var(--line); }
+  .vol svg.hot { color: var(--warn); }
+  .side { display: grid; gap: 10px; }
+  :global([data-alert].hot) { color: var(--warn); }
+  @media (max-width: 640px) { .vol { grid-template-columns: 1fr; } .pipe li { font-size: 9px; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-tradefloor]');
+  if (root) {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const rateEl = root.querySelector('[data-rate]')!;
+    const line = root.querySelector<SVGPolylineElement>('[data-line]')!;
+    const svg = root.querySelector('svg')!;
+    const alertEl = root.querySelector('[data-alert]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    type T = { x: number; lane: number; v: number; hue: number };
+    let trades: T[] = [];
+    let w = 0, h = 0, running = false, spikeUntil = 0, booked = 0, lastSec = performance.now();
+    const series: number[] = Array.from({ length: 60 }, () => 440 + Math.random() * 40);
+
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight - 22; canvas.width = w * d; canvas.height = (h + 22) * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    const css = (v: string) => getComputedStyle(root).getPropertyValue(v).trim();
+
+    function drawSeries() {
+      const max = Math.max(...series, 600);
+      line.setAttribute('points', series.map((v, i) => `${(i / (series.length - 1)) * 300},${58 - (v / max) * 54}`).join(' '));
+    }
+
+    function tick() {
+      const now = performance.now();
+      const spiking = now < spikeUntil;
+      const perFrame = spiking ? 3 : 1;
+      for (let i = 0; i < perFrame; i++) if (Math.random() < 0.55) trades.push({ x: -4, lane: Math.floor(Math.random() * 6), v: 2 + Math.random() * 2.5, hue: 0 });
+      ctx.clearRect(0, 0, w, h + 22);
+      const acc = css('--accent'), warn = css('--warn');
+      for (const t of trades) {
+        t.x += t.v;
+        // slow down a little around each stage boundary, like work being done
+        const stage = Math.floor((t.x / w) * 5);
+        t.v = 2 + (stage % 2) * 1.5 + Math.random();
+        ctx.fillStyle = spiking ? warn : acc;
+        ctx.globalAlpha = 0.85;
+        ctx.fillRect(t.x, 14 + t.lane * ((h - 20) / 6), 6, 3);
+      }
+      const before = trades.length;
+      trades = trades.filter((t) => t.x < w);
+      booked += before - trades.length;
+      if (now - lastSec > 1000) {
+        const rate = Math.round((spiking ? 1500 : 440) + Math.random() * 60);
+        series.push(rate); series.shift(); drawSeries();
+        rateEl.textContent = `${rate} trades/sec`;
+        const hot = rate > 900;
+        svg.classList.toggle('hot', hot); alertEl.classList.toggle('hot', hot);
+        alertEl.textContent = hot ? `⚠ Anomaly: ${rate}/s is ${(rate / 460).toFixed(1)}× the baseline. Client flagged on the dashboard.` : 'Volume normal across clients';
+        lastSec = now;
+      }
+      if (running && !reduce) requestAnimationFrame(tick);
+    }
+
+    root.querySelector('[data-spike]')!.addEventListener('click', () => { spikeUntil = performance.now() + 4200; if (reduce) tick(); });
+    size(); drawSeries(); new ResizeObserver(size).observe(canvas);
+    new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(tick); }).observe(root);
+  }
+</script>

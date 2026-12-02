@@ -1,0 +1,47 @@
+---
+import site from '../content/site.json';
+import DynamoDemo from './demos/DynamoDemo.astro';
+const w = site.writing;
+---
+<section class="block" id="writing">
+  <div class="wrap">
+    <p class="eyebrow">System design writing</p>
+    <h2 class="title">{w.title.split(',')[0]}, <em>{w.title.split(',')[1]}</em></h2>
+    <p class="lede mono motto">{w.motto}</p>
+
+    <ol class="posts">
+      {w.posts.map((p, i) => (
+        <li class="reveal">
+          <a href={p.url} target="_blank" rel="noopener" id={p.id}>
+            <span class="i mono">#{i + 1}</span>
+            <span class="body">
+              <span class="paper mono">{p.paper}</span>
+              <span class="t">{p.title}</span>
+              <span class="lesson">“{p.lesson}”</span>
+            </span>
+            <span class="go mono">Read ↗</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <DynamoDemo />
+    <p></p>
+    <a class="btn" href={site.person.links.medium} target="_blank" rel="noopener">All articles on Medium ↗</a>
+  </div>
+</section>
+
+<style>
+  .motto { font-size: 14px; color: var(--accent); }
+  .posts { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid var(--line); }
+  .posts li { border-bottom: 1px solid var(--line); }
+  .posts a { display: grid; grid-template-columns: 48px 1fr auto; gap: 18px; align-items: center; padding: 24px 4px; text-decoration: none; transition: background .2s, padding .2s; }
+  .posts a:hover { background: var(--panel); padding-left: 14px; color: inherit; }
+  .i { font-size: 12px; color: var(--faint); }
+  .body { display: grid; gap: 4px; }
+  .paper { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+  .t { font: 400 clamp(22px, 2.6vw, 30px)/1.15 var(--serif); }
+  .lesson { color: var(--muted); font-size: 15px; }
+  .go { font-size: 12px; color: var(--muted); }
+  .posts a:hover .go { color: var(--accent); }
+  @media (max-width: 560px) { .posts a { grid-template-columns: 1fr; gap: 8px; } .i, .go { display: none; } }
+</style>

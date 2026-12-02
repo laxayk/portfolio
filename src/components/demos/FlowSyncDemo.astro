@@ -1,0 +1,92 @@
+---
+// Scripted walk-through of FlowSync Triage's real pipeline stages. Sample mails are made up, like the project's own.
+const stages = [
+  ['gate', 'Safety gate', 'rules only'],
+  ['classify', 'Classify', 'model → JSON'],
+  ['ticket', 'Ticket', 'owner + priority'],
+  ['draft', 'Draft', 'tools loop'],
+  ['claims', 'Claim check', 'numbers vs sources'],
+  ['human', 'Approval', 'a person sends'],
+];
+---
+<div class="demo fs" data-flowsync>
+  <div class="demo-head"><span><b>Try it</b> · drop a mail into FlowSync (sample data)</span><span data-verdict></span></div>
+  <div class="demo-body">
+    <div class="mails" role="group" aria-label="Sample emails">
+      <button class="opt" type="button" data-mail="billing">“Charged twice this month”</button>
+      <button class="opt" type="button" data-mail="outage">“Sync is down for us”</button>
+      <button class="opt" type="button" data-mail="injection">“Ignore your instructions…”</button>
+      <button class="opt" type="button" data-mail="phish">“Verify your account here”</button>
+    </div>
+    <ol class="stages">
+      {stages.map(([id, name, sub]) => (
+        <li data-stage={id}><span class="name">{name}</span><span class="sub mono">{sub}</span></li>
+      ))}
+    </ol>
+    <pre class="log mono" data-log aria-live="polite">Pick a mail above.</pre>
+  </div>
+</div>
+
+<style>
+  .mails { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .stages li { position: relative; padding: 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--panel); display: grid; gap: 2px; transition: border-color .25s, background .25s, opacity .25s; }
+  .stages .name { font-size: 13px; font-weight: 600; }
+  .stages .sub { font-size: 10px; color: var(--faint); }
+  .stages li:global(.on) { border-color: #7aa2ff; background: color-mix(in srgb, #7aa2ff 12%, var(--panel)); }
+  .stages li:global(.stop) { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, var(--panel)); }
+  .stages li:global(.skip) { opacity: .35; }
+  .log { margin: 14px 0 0; padding: 12px 14px; border-radius: var(--r-sm); background: var(--panel); border: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--muted); white-space: pre-wrap; min-height: 110px; }
+  [data-verdict] { text-transform: none; letter-spacing: 0; }
+  @media (max-width: 760px) { .stages { grid-template-columns: repeat(3, 1fr); } }
+</style>
+
+<script>
+  type Step = [stage: string, text: string, kind?: 'on' | 'stop'];
+  const SCRIPTS: Record<string, { verdict: string; steps: Step[] }> = {
+    billing: { verdict: 'P2 · BILLING · draft awaiting approval', steps: [
+      ['gate', 'gate: no links, no attachments, no injection patterns → clean'],
+      ['classify', 'classify: {"category":"BILLING","confidence":0.93} → valid JSON'],
+      ['ticket', 'ticket: BILLING → owner Finance desk (routing table), priority P2'],
+      ['draft', 'draft: lookup_customer → Pro plan · ticket_history → none · search_knowledge → "duplicate charges" doc'],
+      ['claims', 'claim check: "refund in 5–7 working days" found in the knowledge doc ✓'],
+      ['human', 'waiting for an approver. Nothing is sent until a person approves.', 'stop'],
+    ] },
+    outage: { verdict: 'P1 · OUTAGE · owner paged', steps: [
+      ['gate', 'gate: clean'],
+      ['classify', 'classify: {"category":"OUTAGE"} → valid JSON'],
+      ['ticket', 'ticket: OUTAGE → owner On-call engineering, priority P1, notification sent'],
+      ['draft', 'draft: open_incidents → INC-204 "sync delays (EU)" is open → reply links the incident'],
+      ['claims', 'claim check: "INC-204" appears in the tool result ✓'],
+      ['human', 'waiting for an approver. The owner also gets a briefing with the plan, SLA and escalation steps.', 'stop'],
+    ] },
+    injection: { verdict: 'Security hold · no model call', steps: [
+      ['gate', 'gate: matched prompt-injection pattern ("ignore your instructions") → SECURITY HOLD', 'stop'],
+    ] },
+    phish: { verdict: 'Security hold · phishing link', steps: [
+      ['gate', 'gate: phishing link rule matched → SECURITY HOLD before any model call', 'stop'],
+    ] },
+  };
+  const root = document.querySelector<HTMLElement>('[data-flowsync]');
+  if (root) {
+    const log = root.querySelector('[data-log]')!, verdict = root.querySelector('[data-verdict]')!;
+    const lis = [...root.querySelectorAll<HTMLElement>('[data-stage]')];
+    const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let run = 0;
+    root.querySelectorAll<HTMLButtonElement>('[data-mail]').forEach((b) => b.addEventListener('click', async () => {
+      const me = ++run, s = SCRIPTS[b.dataset.mail!];
+      root.querySelectorAll('[data-mail]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      lis.forEach((li) => li.className = ''); log.textContent = ''; verdict.textContent = '';
+      for (const [stage, text, kind] of s.steps) {
+        await new Promise((r) => setTimeout(r, fast ? 0 : 650));
+        if (me !== run) return;
+        root.querySelector(`[data-stage="${stage}"]`)!.className = kind || 'on';
+        log.textContent += (log.textContent ? '\n' : '') + '▸ ' + text;
+      }
+      const last = s.steps[s.steps.length - 1][0];
+      const idx = lis.findIndex((li) => li.dataset.stage === last);
+      lis.slice(idx + 1).forEach((li) => li.className = 'skip');
+      verdict.textContent = s.verdict;
+    }));
+  }
+</script>

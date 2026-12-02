@@ -1,0 +1,43 @@
+---
+// SplitMint's rule: money in integer minor units; leftover paise go out in a fixed order so shares always add up.
+---
+<div class="demo split" data-split>
+  <div class="demo-head"><span><b>Try it</b> · split exactly</span><span class="mono" data-check></span></div>
+  <div class="demo-body">
+    <div class="inputs">
+      <label><span class="kv">Amount (₹)</span><input type="number" min="0.01" step="0.01" value="100.00" data-amt /></label>
+      <label><span class="kv">People: <b data-n-label>3</b></span><input type="range" min="2" max="7" value="3" data-n /></label>
+    </div>
+    <div class="shares" data-shares></div>
+    <p class="kv" data-explain></p>
+  </div>
+</div>
+
+<style>
+  .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+  label { display: grid; gap: 6px; }
+  .shares { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .shares :global(span) { font: 500 13px var(--mono); padding: 8px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); }
+  .shares :global(span.up) { border-color: #3ddc97; color: #3ddc97; }
+  p { margin: 0; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-split]');
+  if (root) {
+    const amt = root.querySelector<HTMLInputElement>('[data-amt]')!, n = root.querySelector<HTMLInputElement>('[data-n]')!;
+    const out = root.querySelector('[data-shares]')!, explain = root.querySelector('[data-explain]')!, check = root.querySelector('[data-check]')!;
+    const fmt = (p: number) => (p / 100).toFixed(2);
+    const render = () => {
+      const people = +n.value; root.querySelector('[data-n-label]')!.textContent = String(people);
+      const paise = Math.max(0, Math.round((parseFloat(amt.value) || 0) * 100));
+      const base = Math.floor(paise / people), left = paise - base * people;
+      const shares = Array.from({ length: people }, (_, i) => base + (i < left ? 1 : 0));
+      out.innerHTML = shares.map((s, i) => `<span class="${i < left ? 'up' : ''}">P${i + 1} ₹${fmt(s)}</span>`).join('');
+      const sum = shares.reduce((a, b) => a + b, 0);
+      check.textContent = sum === paise ? `sum ₹${fmt(sum)} ✓` : 'mismatch';
+      explain.innerHTML = `${paise} paise ÷ ${people} = <b>${base}</b> each, <b>${left}</b> left over → ${left ? `the first ${left} ${left === 1 ? 'person gets' : 'people get'} 1 paisa more` : 'nothing to hand out'}. Floats never touch the money.`;
+    };
+    amt.addEventListener('input', render); n.addEventListener('input', render); render();
+  }
+</script>

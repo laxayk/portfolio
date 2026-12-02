@@ -1,0 +1,62 @@
+---
+// Dynamo-style quorums: N replicas, R reads, W writes. Click a replica to take it down.
+---
+<div class="demo dyn" data-dynamo>
+  <div class="demo-head"><span><b>Try it</b> · Dynamo quorums (N = 3)</span><span class="mono" data-mode-label></span></div>
+  <div class="demo-body">
+    <div class="grid">
+      <div>
+        <div class="nodes" role="group" aria-label="Replicas: click to fail or recover">
+          <button type="button" data-node="0">A</button><button type="button" data-node="1">B</button><button type="button" data-node="2">C</button>
+        </div>
+        <p class="kv hint">Click a replica to take it down.</p>
+        <label><span class="kv">R (replicas a read waits for): <b data-r-l>2</b></span><input type="range" min="1" max="3" value="2" data-r /></label>
+        <label><span class="kv">W (replicas a write waits for): <b data-w-l>2</b></span><input type="range" min="1" max="3" value="2" data-w /></label>
+      </div>
+      <ul class="out mono" data-out></ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .nodes { display: flex; gap: 10px; margin-bottom: 6px; }
+  .nodes button { width: 52px; height: 52px; border-radius: 50%; font: 600 16px var(--mono); color: var(--accent); background: var(--accent-soft); border: 1.5px solid var(--accent); cursor: pointer; transition: all .2s; }
+  .nodes button:global(.down) { color: var(--danger); background: none; border-color: var(--danger); text-decoration: line-through; opacity: .7; }
+  .hint { margin: 0 0 14px; }
+  label { display: grid; gap: 4px; margin-bottom: 10px; }
+  .out { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13px; align-content: start; }
+  .out :global(li) { padding: 10px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+  .out :global(li.ok b) { color: var(--accent); }
+  .out :global(li.bad b) { color: var(--danger); }
+  .out :global(li.warn b) { color: var(--warn); }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-dynamo]');
+  if (root) {
+    const N = 3, down = new Set<number>();
+    const r = root.querySelector<HTMLInputElement>('[data-r]')!, w = root.querySelector<HTMLInputElement>('[data-w]')!;
+    const out = root.querySelector('[data-out]')!, modeL = root.querySelector('[data-mode-label]')!;
+    const render = () => {
+      const R = +r.value, W = +w.value, up = N - down.size;
+      root.querySelector('[data-r-l]')!.textContent = String(R); root.querySelector('[data-w-l]')!.textContent = String(W);
+      const strong = R + W > N;
+      modeL.textContent = strong ? `R + W = ${R + W} > N` : `R + W = ${R + W} ≤ N`;
+      out.innerHTML = [
+        `<li class="${up >= W ? 'ok' : 'bad'}">Writes: <b>${up >= W ? 'accepted' : 'refused'}</b> (${up} up, need ${W})</li>`,
+        `<li class="${up >= R ? 'ok' : 'bad'}">Reads: <b>${up >= R ? 'served' : 'refused'}</b> (${up} up, need ${R})</li>`,
+        up < Math.max(R, W)
+          ? `<li class="warn"><b>Quorum not reachable.</b> A strict quorum refuses here. Real Dynamo uses a sloppy quorum: hinted handoff parks the write on a healthy stand-in node and replays it later.</li>`
+          : `<li class="${strong ? 'ok' : 'warn'}">${strong ? '<b>Read and write sets overlap</b>: a read always sees the latest write' : '<b>May read stale data</b>: the sets can miss each other, so vector clocks reconcile later'}</li>`,
+        `<li>Trade-off: ${W === 1 ? 'fast, always-writable; durability rests on one replica' : W === 3 ? 'durable writes, but one failure blocks them' : 'balanced: survives one failure'}${R === 1 ? '; fastest reads' : ''}.</li>`,
+      ].join('');
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-node]').forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.node!; down.has(i) ? down.delete(i) : down.add(i); b.classList.toggle('down', down.has(i));
+      b.setAttribute('aria-pressed', String(down.has(i))); render();
+    }));
+    r.addEventListener('input', render); w.addEventListener('input', render); render();
+  }
+</script>

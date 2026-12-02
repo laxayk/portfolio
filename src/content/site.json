@@ -1,0 +1,608 @@
+{
+  "_note": "Single source of truth for the page AND the agent. Facts only from the user's profile, projects notes, GitHub READMEs, LinkedIn and Medium. No phone or address here: this repo is public.",
+  "person": {
+    "name": "Lakshay Kamra",
+    "first": "Lakshay",
+    "headline": "Software Engineer · Java · Spring · Angular · AI Agents",
+    "location": "Delhi, India",
+    "status": "Available immediately",
+    "open_to": "SDE 2 / SDE 3 / Senior, Backend, Full Stack and Forward Deployed Engineer roles. Delhi NCR, Bengaluru, Hyderabad, remote, or abroad.",
+    "summary": "I build systems where performance, scale and reliability actually matter. For almost four years I worked on trade processing, risk and workflow systems for global financial markets at ION Trading. Outside work I build guarded LLM agents, and a product run by a team of Claude agents.",
+    "email_user": "kaylakshay",
+    "email_domain": "gmail.com",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/lakshay-kamra-133451193/",
+      "github": "https://github.com/laxayk",
+      "medium": "https://medium.com/@kaylakshay"
+    }
+  },
+  "stats": [
+    {
+      "value": "400–500",
+      "unit": "trades/sec",
+      "label": "bulk trade workflows I built and tuned",
+      "source": "exp-ion"
+    },
+    {
+      "value": "−95%",
+      "unit": "lookup latency",
+      "label": "concurrent radix + suffix trees, 99% of reads moved off the DB",
+      "source": "exp-ion"
+    },
+    {
+      "value": "3×",
+      "unit": "faster with AI",
+      "label": "same scope in 20 h vs 60 h, internal randomised trial",
+      "source": "ai-rct"
+    },
+    {
+      "value": "200+",
+      "unit": "merge requests",
+      "label": "across Java, C++, Angular/TS and C#/.NET",
+      "source": "exp-ion"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-ion",
+      "company": "ION Trading",
+      "title": "Software Engineer",
+      "period": "Jan 2023 – Sep 2026",
+      "location": "Noida · Hybrid",
+      "domain": "Capital markets: Fixed Income and Cleared Derivatives",
+      "lede": "Trade processing, risk, position management and workflow systems for global financial markets.",
+      "highlights": [
+        "Built and optimised bulk trade processing and Sales-to-Trader workflows at 400–500 trades/sec on a multithreaded backend run by workflow dispatchers and rule engines.",
+        "Rebuilt lookup services for static business entities on concurrent radix and suffix trees: lookup latency down 95%, up to 99% of read traffic moved off the database.",
+        "Designed and delivered an end-to-end Volume Anomaly Detection system for Cleared Derivatives (Java/Spring, REST, React/TypeScript, WebSockets, queues, caching): one dashboard for system health and trade volumes across clients.",
+        "In an internal randomised control trial on AI-assisted development, built Trade Entry, Trade Server and Position Lite end to end in 20 hours with AI; the same scope took 60 hours without it."
+      ],
+      "details": [
+        "Server-driven UI across React and Angular web apps and .NET/C# plugins: inter-plugin context sharing, fewer clicks to create trades, batch commits of business attributes.",
+        "20+ major enhancements, including porting legacy C++ functionality to Java.",
+        "Resolved 150+ client issues and contributed 200+ merge requests, with in-depth code reviews for architecture, performance and maintainability.",
+        "Owned features end to end with BAs and product owners, from requirements and design through deployment and production support. Maintained Jenkins CI/CD and Robot Framework acceptance tests.",
+        "Used Claude Code daily on Java, C++ and Angular codebases: tracing code, drafting implementations and tests, porting legacy logic, pre-reviewing MRs."
+      ],
+      "stack": [
+        "Java",
+        "Spring",
+        "C++",
+        "C#/.NET",
+        "React",
+        "Angular",
+        "TypeScript",
+        "REST",
+        "WebSockets",
+        "Message queues",
+        "Caching",
+        "Multithreading",
+        "Jenkins",
+        "Robot Framework"
+      ]
+    },
+    {
+      "id": "exp-flam",
+      "company": "Flam",
+      "title": "AR/VR App Developer (Intern)",
+      "period": "Sep 2021 – May 2022",
+      "location": "Bengaluru",
+      "domain": "Augmented reality",
+      "lede": "Built FlamApp's AR experiences for iOS and Android; the app grew to 500K+ downloads.",
+      "highlights": [
+        "Developed FlamApp for iOS and Android in Unity, an AR app that scaled to 500K+ downloads.",
+        "Led R&D at Flam's Innovation Labs: AR prototypes across stacks, shown to investors and visitors.",
+        "Designed and built an SDK for the AR module so other apps could reuse its AR capabilities."
+      ],
+      "details": [],
+      "stack": [
+        "Unity",
+        "C#",
+        "iOS",
+        "Android",
+        "AR"
+      ]
+    }
+  ],
+  "ai": {
+    "id": "ai-rct",
+    "title": "Building with AI, measured",
+    "lede": "ION ran an internal randomised control trial on AI-assisted development. I built the same scope (Trade Entry, Trade Server and Position Lite: ION Framework + Java backend, Angular/TypeScript frontend) both ways.",
+    "without_hours": 60,
+    "with_hours": 20,
+    "workflow": [
+      {
+        "step": "Trace",
+        "text": "Tracing code paths across Java, C++ and Angular codebases."
+      },
+      {
+        "step": "Draft",
+        "text": "Drafting implementations and tests."
+      },
+      {
+        "step": "Port",
+        "text": "Porting legacy C++ logic to Java."
+      },
+      {
+        "step": "Pre-review",
+        "text": "Pre-reviewing merge requests before human review."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj-flowsync",
+      "name": "FlowSync Triage",
+      "kind": "AI agent · human in the loop",
+      "tagline": "Support mail in, classified tickets and drafted replies out. A person approves every send.",
+      "points": [
+        "A rules-only safety gate screens spam, phishing and prompt injection before any model call.",
+        "The model classifies into validated JSON categories; keyword rules take over if it is slow or wrong.",
+        "The drafting agent loops over read-only tools (customer lookup, knowledge search, ticket history, incidents).",
+        "A claim check flags any number or product term in a draft that its sources don't support.",
+        "Virtual-thread workers, Message-ID dedupe, p50/p95 latency per stage, live dashboard over SSE."
+      ],
+      "stack": [
+        "Java 21",
+        "Spring Boot",
+        "Angular",
+        "PostgreSQL",
+        "LLM (Groq, swappable)",
+        "IMAP",
+        "SSE"
+      ],
+      "repo": "https://github.com/laxayk/flowsync-triage",
+      "note": "Demo product data is fictional; the software is real and was tested against a live model.",
+      "accent": "#7aa2ff"
+    },
+    {
+      "id": "proj-reelinker",
+      "name": "Reelinker",
+      "kind": "Product · live",
+      "tagline": "Sends the link to everyone who asks for it in an Instagram reel's comments, and shows what each reel produced.",
+      "points": [
+        "A flow engine handles keyword matching and runs each conversation as a step state machine; a webhook receiver with signature checks feeds a job queue and worker.",
+        "An LLM intent classifier catches comments that don't use the exact keyword (\"send it\", \"kaise milega\").",
+        "Encrypted access tokens, magic-link sign-in, Razorpay plans, CI on GitHub Actions.",
+        "Live since v0.1.0 (16 Nov 2026); now at v0.3.7 with an invite-only beta."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Job queue",
+        "Instagram Graph API",
+        "LLM",
+        "Resend"
+      ],
+      "live": "https://reelinker.com",
+      "accent": "#ff6fae"
+    },
+    {
+      "id": "proj-whyfi",
+      "name": "WhyFi AI",
+      "kind": "AI financial copilot",
+      "tagline": "Conversational AI over your own financial data: spending, savings, investments and decisions.",
+      "points": [
+        "Service boundaries for users, transactions, analytics, conversations and recommendations.",
+        "PDF statement import → categorised transactions → budgets, goals, affordability checks and subscriptions.",
+        "The conversation flow goes intent detection → context retrieval → prompt → LLM → an answer grounded in the user's own numbers.",
+        "Chat cost safeguards and a free-tier AI limit; auth hardening."
+      ],
+      "stack": [
+        "Angular",
+        "Spring Boot",
+        "Python/FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Vector memory"
+      ],
+      "accent": "#f5b84b"
+    },
+    {
+      "id": "proj-blog",
+      "name": "Blog Agent",
+      "kind": "Claude Code agent · writing",
+      "tagline": "Writes long and short posts in a specific author's voice, and stops for the author's approval at every step.",
+      "points": [
+        "Builds a voice profile from the author's published posts, an interview, and three calibration rounds.",
+        "Pipeline: brief → outline → draft → review loop → titles → adaptations per platform → paste-ready export, with 4 approval checkpoints.",
+        "Two reviewer subagents (a critic with a rubric, and a voice checker); a lint step for banned AI phrases; a capped number of revise rounds.",
+        "Renders diagrams and cover images in the author's theme and checks each one visually."
+      ],
+      "stack": [
+        "Claude Code skills",
+        "Subagents",
+        "TypeScript",
+        "Node.js"
+      ],
+      "accent": "#5cc8ff"
+    },
+    {
+      "id": "proj-aadat",
+      "name": "Aadat",
+      "kind": "Habits · mobile",
+      "tagline": "Habit tracker with swipe-to-complete, streaks and a monthly heatmap.",
+      "points": [
+        "Streaks are computed on the server, on the user's local calendar days.",
+        "Completions are idempotent, and the server refuses future dates.",
+        "Optimistic swipe-to-complete that rolls back if the save fails."
+      ],
+      "stack": [
+        "Node.js",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "zod",
+        "React Native (Expo)",
+        "Reanimated"
+      ],
+      "repo": "https://github.com/laxayk/Aadat",
+      "accent": "#ff8a5c"
+    },
+    {
+      "id": "proj-splitmint",
+      "name": "SplitMint",
+      "kind": "Fintech · mobile",
+      "tagline": "Share expenses in a group and settle up.",
+      "points": [
+        "Equal, exact and percentage splits, validated on the server.",
+        "Money is stored as integer minor units with deterministic rounding: 100.00 / 3 = 33.34 + 33.33 + 33.33.",
+        "Suggested settlements, two-sided payment confirmation, and idempotent creates via client request ids."
+      ],
+      "stack": [
+        "Spring Boot 3",
+        "Java 21",
+        "Spring Security + JWT",
+        "Flyway",
+        "PostgreSQL",
+        "React Native (Expo)",
+        "GitHub Actions"
+      ],
+      "repo": "https://github.com/laxayk/SplitMint",
+      "accent": "#3ddc97"
+    }
+  ],
+  "writing": {
+    "title": "Papers, rebuilt",
+    "motto": "Understand the workload → reconstruct the system → challenge the trade-offs → extract what still matters.",
+    "posts": [
+      {
+        "id": "post-gfs",
+        "title": "GFS Through My Eyes: The Courage to Design for Less",
+        "paper": "Google File System (2003)",
+        "lesson": "Design for the workload you actually have.",
+        "date": "Sep 2026",
+        "url": "https://medium.com/@kaylakshay/gfs-through-my-eyes-the-courage-to-design-for-less-6b99edfdf402"
+      },
+      {
+        "id": "post-kafka",
+        "title": "What Kafka Refused to Build",
+        "paper": "Kafka (2011)",
+        "lesson": "The best systems are deliberate about what they refuse to support.",
+        "date": "Sep 2026",
+        "url": "https://medium.com/@kaylakshay/what-kafka-refused-to-build-8808b51d789c"
+      },
+      {
+        "id": "post-dynamo",
+        "title": "Dynamo: The Database That Chose Availability",
+        "paper": "Amazon Dynamo (2007)",
+        "lesson": "For the right workload, refusing a request is worse than temporarily disagreeing.",
+        "date": "Sep 2026",
+        "url": "https://medium.com/@kaylakshay/dynamo-the-database-that-chose-availability-0ad41f4cd248"
+      },
+      {
+        "id": "post-memcache",
+        "title": "The Engineering Behind Facebook’s Cache",
+        "paper": "Scaling Memcache at Facebook (2013)",
+        "lesson": "You scale by asking “what breaks next?”, not by making the cache bigger.",
+        "date": "Sep 2026",
+        "url": "https://medium.com/@kaylakshay/the-engineering-behind-facebooks-cache-2f9e7a9194c0"
+      },
+      {
+        "id": "post-instagram",
+        "title": "The Engineering Behind Instagram",
+        "paper": "Haystack · TAO · ranking funnel",
+        "lesson": "When the workload changes, the abstraction should change with it.",
+        "date": "Sep 2026",
+        "url": "https://medium.com/@kaylakshay/the-engineering-behind-instagram-6513b7ff4061"
+      }
+    ]
+  },
+  "education": {
+    "id": "edu-dtu",
+    "school": "Delhi Technological University",
+    "degree": "B.Tech, Mathematics and Computing",
+    "period": "2019 – 2023",
+    "score": "8.32 CGPA"
+  },
+  "research": {
+    "id": "research-rl",
+    "title": "Synergizing Reinforcement Learning for Cognitive Medical Decision-Making",
+    "role": "First author",
+    "venue": "Springer / CEUR",
+    "summary": "Discrete-action reinforcement learning with Dueling Double Deep Q-Networks to find efficient treatment strategies."
+  },
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Java",
+        "TypeScript",
+        "C++",
+        "C#",
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Spring Boot",
+        "Node.js",
+        "Microservices",
+        "REST",
+        "WebSockets",
+        "Kafka / queues",
+        "Redis / caching",
+        "Multithreading",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "Angular",
+        "React",
+        "Next.js",
+        "React Native",
+        "Server-driven UI"
+      ]
+    },
+    {
+      "group": "AI",
+      "items": [
+        "LLM agents",
+        "Tool use",
+        "RAG / retrieval",
+        "Guardrails & claim checks",
+        "Claude Code",
+        "Multi-agent workflows"
+      ]
+    },
+    {
+      "group": "Delivery",
+      "items": [
+        "CI/CD (Jenkins, GitHub Actions)",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Robot Framework",
+        "JUnit 5"
+      ]
+    }
+  ],
+  "suggested_questions": [
+    {
+      "q": "Show me the trading work",
+      "target": "exp-ion"
+    },
+    {
+      "q": "Tell me about the agent team",
+      "target": "agents"
+    },
+    {
+      "q": "What has he built with AI?",
+      "target": "proj-flowsync"
+    },
+    {
+      "q": "How much faster is he with AI?",
+      "target": "ai-rct"
+    },
+    {
+      "q": "Can he do system design?",
+      "target": "writing"
+    },
+    {
+      "q": "Any open-source work?",
+      "target": "oss"
+    },
+    {
+      "q": "Is he available?",
+      "target": "contact"
+    }
+  ],
+  "open_source": {
+    "title": "Open source",
+    "lede": "Fixes to database drivers used in production, each with regression tests.",
+    "prs": [
+      {
+        "id": "oss-py-1274",
+        "repo": "scylladb/python-driver",
+        "title": "Fix empty keyspace in control connection fallback",
+        "state": "merged",
+        "date": "Nov 2026",
+        "summary": "An empty-string keyspace now behaves like no keyspace, so fallback sends the original query instead of an internal USE \"\" request.",
+        "url": "https://github.com/scylladb/python-driver/pull/1274"
+      },
+      {
+        "id": "oss-java-1417",
+        "repo": "scylladb/java-driver",
+        "title": "Fix CDC partitioner for case-sensitive names",
+        "state": "open",
+        "date": "Nov 2026",
+        "summary": "Quotes case-preserved keyspace and table names on lookup, so CDC log tables stop falling back to the cluster partitioner.",
+        "url": "https://github.com/scylladb/java-driver/pull/1417"
+      },
+      {
+        "id": "oss-java-1418",
+        "repo": "scylladb/java-driver",
+        "title": "Skip malformed Scylla map extensions",
+        "state": "open",
+        "date": "Nov 2026",
+        "summary": "Validates lengths before reading, logs and skips only the malformed extension, and keeps the valid ones and the raw bytes.",
+        "url": "https://github.com/scylladb/java-driver/pull/1418"
+      }
+    ]
+  },
+  "agent_team": {
+    "id": "agents",
+    "title": "A company run by Claude agents",
+    "lede": "Reelinker is built and run by ten Claude Code agents. Each one has a written charter, its own system prompt, and the folders it may write to. They hand work over through the GitHub repo, which is their shared memory, and message each other directly for quick handoffs.",
+    "stats": [
+      {
+        "v": "10",
+        "l": "agents with charters"
+      },
+      {
+        "v": "91",
+        "l": "merged pull requests"
+      },
+      {
+        "v": "22",
+        "l": "numbered decisions"
+      },
+      {
+        "v": "16 days",
+        "l": "v0.1.0 → v0.3.7"
+      }
+    ],
+    "agents": [
+      {
+        "key": "founder",
+        "name": "Founder",
+        "job": "Sets priorities, settles disagreements, records decisions, merges docs PRs, runs the weekly review.",
+        "commits": 43
+      },
+      {
+        "key": "research",
+        "name": "Research",
+        "job": "Creators, competitors, interviews and market size, with a source and date for every number.",
+        "commits": 7
+      },
+      {
+        "key": "product",
+        "name": "Product",
+        "job": "Roadmap and specs (PM + BA). Decides what gets built next, within the Founder's priorities.",
+        "commits": 12
+      },
+      {
+        "key": "build",
+        "name": "Build",
+        "job": "Writes the code. One build agent per branch, working from a written spec, behind a CI gate.",
+        "commits": 14
+      },
+      {
+        "key": "qa",
+        "name": "QA & UAT",
+        "job": "Test plans, beta checks, and the go/no-go written before every release.",
+        "commits": 24
+      },
+      {
+        "key": "finance",
+        "name": "Finance",
+        "job": "Plans, unit economics, profit and loss, GST thresholds.",
+        "commits": 5
+      },
+      {
+        "key": "legal",
+        "name": "Legal",
+        "job": "Meta platform policy, India's DPDP Act, terms and privacy; fact-checks anything with legal risk.",
+        "commits": 6
+      },
+      {
+        "key": "marketing",
+        "name": "Marketing",
+        "job": "Brand, landing page brief, Instagram plan and reels.",
+        "commits": 16
+      },
+      {
+        "key": "sales",
+        "name": "Sales",
+        "job": "B2B: agencies, brands and pilots (starts later).",
+        "commits": 0
+      },
+      {
+        "key": "support",
+        "name": "Support",
+        "job": "Help docs, onboarding, feedback and churn reasons.",
+        "commits": 0
+      }
+    ],
+    "flows": [
+      {
+        "from": "qa",
+        "to": "founder",
+        "via": "repo",
+        "msg": "inbox: bugs to fix before the beta"
+      },
+      {
+        "from": "product",
+        "to": "build",
+        "via": "repo",
+        "msg": "spec: next three builds"
+      },
+      {
+        "from": "build",
+        "to": "qa",
+        "via": "direct",
+        "msg": "branch ready for a test"
+      },
+      {
+        "from": "qa",
+        "to": "founder",
+        "via": "repo",
+        "msg": "v0.3.4 check: go"
+      },
+      {
+        "from": "legal",
+        "to": "founder",
+        "via": "repo",
+        "msg": "inbox: CA meeting fact-check (GST, Meta access)"
+      },
+      {
+        "from": "finance",
+        "to": "founder",
+        "via": "repo",
+        "msg": "no-GST numbers and free-beta runway"
+      },
+      {
+        "from": "founder",
+        "to": "build",
+        "via": "repo",
+        "msg": "decisions.md: D-018 invite-only beta"
+      },
+      {
+        "from": "marketing",
+        "to": "product",
+        "via": "direct",
+        "msg": "landing page brief"
+      },
+      {
+        "from": "research",
+        "to": "founder",
+        "via": "repo",
+        "msg": "inbox: Indian competitor prices"
+      },
+      {
+        "from": "founder",
+        "to": "marketing",
+        "via": "repo",
+        "msg": "priorities.md: week priorities"
+      },
+      {
+        "from": "legal",
+        "to": "marketing",
+        "via": "direct",
+        "msg": "comparison table check"
+      }
+    ],
+    "rules": [
+      "Read before you act: priorities, decisions, your charter, your inbox.",
+      "Stay in your lane: write only where your charter allows; ask other agents through the inbox.",
+      "Escalate to the Founder anything that spends money, changes prices, carries legal or Meta risk, or can't be undone.",
+      "No invented facts: every number needs a source and a date; guesses are marked as assumptions.",
+      "Pick the model by the task: Opus for decisions and risky code, Sonnet for features, Haiku for small fixes."
+    ]
+  }
+}

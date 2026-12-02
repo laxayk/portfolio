@@ -1,0 +1,172 @@
+---
+import site from '../content/site.json';
+const t = site.agent_team;
+const R = 225, C = 300;
+const pos = Object.fromEntries(t.agents.map((a, i) => {
+  const ang = (i / t.agents.length) * Math.PI * 2 - Math.PI / 2;
+  return [a.key, { x: C + R * Math.cos(ang), y: C + R * Math.sin(ang) }];
+}));
+---
+<section class="block" id="agents">
+  <div class="wrap">
+    <p class="eyebrow">Multi-agent system · Reelinker</p>
+    <h2 class="title">A company run by <em>Claude agents</em></h2>
+    <p class="lede">{t.lede}</p>
+
+    <div class="stats">
+      {t.stats.map((s) => <div class="st"><b>{s.v}</b><span class="mono">{s.l}</span></div>)}
+    </div>
+
+    <div class="stage" data-team data-flows={JSON.stringify(t.flows)} data-agents={JSON.stringify(t.agents)} data-pos={JSON.stringify(pos)}>
+      <svg viewBox="0 0 600 600" role="img" aria-label="Ten agents arranged around the shared GitHub repo">
+        <g class="spokes">
+          {t.agents.map((a) => <line x1={C} y1={C} x2={pos[a.key].x} y2={pos[a.key].y} data-spoke={a.key} />)}
+        </g>
+        <path class="direct" data-direct d="" />
+        <g class="hub">
+          <circle cx={C} cy={C} r="78" />
+          <text x={C} y={C - 26} class="hubt">GitHub repo</text>
+          <text x={C} y={C - 4} class="hubs">decisions.md</text>
+          <text x={C} y={C + 14} class="hubs">priorities.md</text>
+          <text x={C} y={C + 32} class="hubs">inbox/ · status.md</text>
+        </g>
+        <circle class="packet" data-packet r="6" cx={C} cy={C} />
+        {t.agents.map((a) => (
+          <g class="node" data-node={a.key} tabindex="0" role="button" aria-label={`${a.name} agent`} transform={`translate(${pos[a.key].x} ${pos[a.key].y})`}>
+            <circle r="40" />
+            <text y="5">{a.name}</text>
+          </g>
+        ))}
+      </svg>
+
+      <aside class="panel">
+        <div class="feed card">
+          <p class="mono k">Live handoffs <span class="legend"><i class="l-repo"></i>through the repo <i class="l-direct"></i>direct</span></p>
+          <ol data-feed class="mono"></ol>
+        </div>
+        <div class="card who" data-who>
+          <p class="mono k">Click an agent</p>
+          <h3 data-who-name>Founder</h3>
+          <p data-who-job class="muted">{t.agents[0].job}</p>
+          <p class="mono kv" data-who-commits></p>
+        </div>
+      </aside>
+    </div>
+
+    <ul class="rules">
+      {t.rules.map((r, i) => <li class="reveal"><span class="mono">R{i + 1}</span>{r}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  .st { border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: grid; gap: 4px; }
+  .st b { font: 400 clamp(32px, 4vw, 44px)/1 var(--serif); color: #c79bff; }
+  .st span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .stage { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; }
+  svg { width: 100%; height: auto; overflow: visible; }
+  .spokes line { stroke: var(--line-2); stroke-width: 1; transition: stroke .3s, stroke-width .3s; }
+  .spokes line:global(.hot) { stroke: #c79bff; stroke-width: 2.5; }
+  .direct { fill: none; stroke: #5cc8ff; stroke-width: 2; stroke-dasharray: 6 6; opacity: 0; transition: opacity .3s; }
+  .direct:global(.hot) { opacity: 1; }
+  .hub circle { fill: var(--panel); stroke: #c79bff; stroke-width: 1.5; }
+  .hubt { font: 600 15px var(--sans); fill: var(--text); text-anchor: middle; }
+  .hubs { font: 400 11px var(--mono); fill: var(--muted); text-anchor: middle; }
+  .packet { fill: #c79bff; filter: drop-shadow(0 0 6px #c79bff); opacity: 0; }
+  .packet:global(.direct) { fill: #5cc8ff; filter: drop-shadow(0 0 6px #5cc8ff); }
+  .node { cursor: pointer; outline: none; }
+  .node circle { fill: var(--panel); stroke: var(--line-2); stroke-width: 1.5; transition: stroke .3s, fill .3s; }
+  .node text { font: 500 12px var(--sans); fill: var(--text); text-anchor: middle; pointer-events: none; }
+  .node:hover circle, .node:focus-visible circle, .node:global(.sel) circle { stroke: #c79bff; }
+  .node:global(.hot) circle { stroke: #c79bff; fill: color-mix(in srgb, #c79bff 18%, var(--panel)); }
+  .panel { display: grid; gap: 14px; }
+  .k { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin: 0 0 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .legend { display: inline-flex; gap: 6px; align-items: center; text-transform: none; letter-spacing: 0; }
+  .legend i { width: 14px; height: 2px; display: inline-block; }
+  .l-repo { background: #c79bff; }
+  .l-direct { background: repeating-linear-gradient(90deg, #5cc8ff 0 4px, transparent 4px 7px); }
+  .feed ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12px; min-height: 150px; align-content: start; }
+  .feed :global(li) { color: var(--muted); animation: f .35s ease both; }
+  .feed :global(li b) { color: var(--text); font-weight: 500; }
+  .feed :global(li.d b) { color: #5cc8ff; }
+  @keyframes f { from { opacity: 0; transform: translateY(-4px); } }
+  .who h3 { font: 400 30px/1 var(--serif); margin: 0 0 8px; }
+  .who p { margin: 0 0 6px; }
+  .rules { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .rules li { border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; font-size: 14px; color: var(--muted); display: flex; gap: 12px; }
+  .rules span { color: #c79bff; font-size: 12px; }
+  @media (max-width: 600px) { .node text { font-size: 17px; } .hubt { font-size: 20px; } .hubs { font-size: 14px; } }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+
+<script>
+  type Flow = { from: string; to: string; via: 'repo' | 'direct'; msg: string };
+  type Agent = { key: string; name: string; job: string; commits: number };
+  const root = document.querySelector<HTMLElement>('[data-team]');
+  if (root) {
+    const flows: Flow[] = JSON.parse(root.dataset.flows!);
+    const agents: Agent[] = JSON.parse(root.dataset.agents!);
+    const pos: Record<string, { x: number; y: number }> = JSON.parse(root.dataset.pos!);
+    const byKey = Object.fromEntries(agents.map((a) => [a.key, a]));
+    const packet = root.querySelector<SVGCircleElement>('[data-packet]')!;
+    const direct = root.querySelector<SVGPathElement>('[data-direct]')!;
+    const feed = root.querySelector('[data-feed]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const node = (k: string) => root.querySelector(`[data-node="${k}"]`)!;
+    const spoke = (k: string) => root.querySelector(`[data-spoke="${k}"]`)!;
+    const C = { x: 300, y: 300 };
+    let i = 0, visible = false, busy = false;
+
+    const move = (from: { x: number; y: number }, to: { x: number; y: number }, ms: number) => new Promise<void>((res) => {
+      if (reduce) { packet.setAttribute('cx', String(to.x)); packet.setAttribute('cy', String(to.y)); return res(); }
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+        packet.setAttribute('cx', String(from.x + (to.x - from.x) * e)); packet.setAttribute('cy', String(from.y + (to.y - from.y) * e));
+        p < 1 ? requestAnimationFrame(step) : res();
+      };
+      requestAnimationFrame(step);
+    });
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+
+    async function play() {
+      if (busy || !visible) return; busy = true;
+      const f = flows[i++ % flows.length];
+      const a = pos[f.from], b = pos[f.to];
+      root.querySelectorAll('.hot').forEach((el) => el.classList.remove('hot'));
+      node(f.from).classList.add('hot');
+      const li = document.createElement('li');
+      li.className = f.via === 'direct' ? 'd' : '';
+      li.innerHTML = `<b>${byKey[f.from].name} → ${byKey[f.to].name}</b> · ${f.msg}`;
+      feed.prepend(li); while (feed.children.length > 6) feed.lastElementChild!.remove();
+      packet.classList.toggle('direct', f.via === 'direct'); packet.style.opacity = '1';
+      if (f.via === 'repo') {
+        spoke(f.from).classList.add('hot'); await move(a, C, 700);
+        spoke(f.to).classList.add('hot'); await move(C, b, 700);
+      } else {
+        direct.setAttribute('d', `M${a.x} ${a.y} Q ${C.x} ${C.y} ${b.x} ${b.y}`); direct.classList.add('hot');
+        await move(a, b, 1000);
+      }
+      node(f.to).classList.add('hot');
+      await wait(900);
+      packet.style.opacity = '0'; direct.classList.remove('hot');
+      busy = false;
+      setTimeout(play, reduce ? 2500 : 500);
+    }
+
+    const select = (k: string) => {
+      const a = byKey[k];
+      root.querySelectorAll('.node').forEach((n) => n.classList.toggle('sel', n === node(k)));
+      root.querySelector('[data-who-name]')!.textContent = a.name;
+      root.querySelector('[data-who-job]')!.textContent = a.job;
+      root.querySelector('[data-who-commits]')!.textContent = a.commits ? `${a.commits} commits tagged [${a.name.split(' ')[0]}] so far` : 'Not active yet';
+    };
+    root.querySelectorAll<SVGGElement>('[data-node]').forEach((n) => {
+      n.addEventListener('click', () => select(n.dataset.node!));
+      n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n.dataset.node!); } });
+    });
+    select('founder');
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) play(); }, { threshold: 0.25 }).observe(root);
+  }
+</script>

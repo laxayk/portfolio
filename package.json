@@ -1,0 +1,16 @@
+{
+  "name": "lakshay-portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "kb": "node scripts/build-kb.mjs",
+    "dev": "npm run kb && astro dev",
+    "build": "npm run kb && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "typescript": "^5.9.3"
+  }
+}

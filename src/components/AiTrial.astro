@@ -1,0 +1,60 @@
+---
+import site from '../content/site.json';
+const ai = site.ai;
+const ratio = Math.round(ai.without_hours / ai.with_hours);
+---
+<section class="block" id="ai-rct">
+  <div class="wrap">
+    <p class="eyebrow">AI-assisted development</p>
+    <h2 class="title">Same scope. <em>{ratio}× faster.</em></h2>
+    <p class="lede">{ai.lede}</p>
+
+    <div class="race card reveal" data-race>
+      <div class="lane">
+        <span class="lab mono">Without AI</span>
+        <div class="track"><div class="bar slow" style={`--w:100%`}></div></div>
+        <span class="hrs mono" data-count={ai.without_hours}>{ai.without_hours} h</span>
+      </div>
+      <div class="lane">
+        <span class="lab mono">With AI</span>
+        <div class="track"><div class="bar fast" style={`--w:${(ai.with_hours / ai.without_hours) * 100}%`}></div></div>
+        <span class="hrs mono accent" data-count={ai.with_hours}>{ai.with_hours} h</span>
+      </div>
+      <p class="mono foot">Trade Entry · Trade Server · Position Lite · ION Framework + Java + Angular/TypeScript</p>
+    </div>
+
+    <div class="flow">
+      {ai.workflow.map((w, i) => (
+        <div class="step reveal">
+          <span class="mono i">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{w.step}</h3>
+          <p>{w.text}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mono tools">Daily: Claude Code on Java, C++ and Angular codebases · Microsoft 365 Copilot for requirement notes and docs</p>
+  </div>
+</section>
+
+<style>
+  .race { display: grid; gap: 18px; padding: clamp(22px, 4vw, 36px); }
+  .lane { display: grid; grid-template-columns: 96px 1fr 64px; align-items: center; gap: 16px; }
+  .lab { font-size: 12px; color: var(--muted); }
+  .track { height: 14px; background: var(--bg-2); border-radius: 99px; overflow: hidden; }
+  .bar { height: 100%; width: 0; border-radius: 99px; transition: width 2.2s cubic-bezier(.2,.7,.2,1); }
+  .bar.slow { background: var(--line-2); transition-duration: 3.6s; }
+  .bar.fast { background: var(--accent); box-shadow: 0 0 18px var(--accent-soft); }
+  :global(.race.go) .bar { width: var(--w); }
+  :global(html:not(.js)) .bar { width: var(--w); }
+  .hrs { font-size: 18px; text-align: right; }
+  .accent { color: var(--accent); }
+  .foot { margin: 6px 0 0; font-size: 12px; color: var(--faint); }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .step { border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+  .i { font-size: 11px; color: var(--accent); }
+  .step h3 { font: 400 26px/1.1 var(--serif); margin: 8px 0 6px; }
+  .step p { margin: 0; font-size: 14px; color: var(--muted); }
+  .tools { font-size: 12px; color: var(--faint); margin: 20px 0 0; }
+  @media (max-width: 860px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px) { .lane { grid-template-columns: 72px 1fr 44px; gap: 10px; } .flow { grid-template-columns: 1fr; } }
+</style>

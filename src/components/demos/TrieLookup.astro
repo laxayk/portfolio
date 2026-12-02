@@ -1,0 +1,118 @@
+---
+// Radix-tree lookup, the idea behind the ION lookup service. Instrument names are illustrative.
+---
+<div class="demo trie" data-trie>
+  <div class="demo-head"><span><b>Try it</b> · radix tree lookup (illustrative data)</span><span class="modes" role="group" aria-label="Match mode">
+    <button class="opt" type="button" data-mode="prefix" aria-pressed="true">starts with</button>
+    <button class="opt" type="button" data-mode="contains" aria-pressed="false">contains</button>
+  </span></div>
+  <div class="demo-body">
+    <label class="sr-only" for="trie-q">Search instruments</label>
+    <input id="trie-q" type="text" placeholder="Type an instrument, e.g. euro-b or sofr" autocomplete="off" spellcheck="false" />
+    <div class="path mono" data-path aria-live="polite"></div>
+    <div class="cols">
+      <ul class="res mono" data-res></ul>
+      <div class="cmp">
+        <div class="row"><span class="kv">Tree nodes visited</span><b class="mono" data-nodes>0</b></div>
+        <div class="bar"><i data-bar-tree></i></div>
+        <div class="row"><span class="kv">Rows a DB <code>LIKE</code> scan reads</span><b class="mono" data-rows>0</b></div>
+        <div class="bar"><i data-bar-db style="width:100%"></i></div>
+        <p class="kv note">At ION: lookup latency <b>−95%</b>, up to <b>99%</b> of reads off the database.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .modes { display: flex; gap: 6px; text-transform: none; letter-spacing: 0; }
+  .path { min-height: 30px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 12px 0; font-size: 12px; line-height: 1.2; row-gap: 6px; color: var(--faint); }
+  .path :global(span.n) { padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+  .path :global(span.arrow) { color: var(--faint); }
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+  .res { list-style: none; margin: 0; padding: 0; font-size: 13px; display: grid; gap: 4px; max-height: 210px; overflow: auto; align-content: start; }
+  .res :global(li) { padding: 6px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+  .res :global(mark) { background: none; color: var(--accent); font-weight: 600; }
+  .res :global(li.empty) { background: none; border: 0; color: var(--faint); }
+  .cmp { display: grid; gap: 8px; align-content: start; }
+  .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .bar { height: 8px; background: var(--panel); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+  [data-bar-db] { background: var(--line-2) !important; }
+  .note { margin: 8px 0 0; }
+  code { font-family: var(--mono); color: var(--text); }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const NAMES = [
+    'Euro-Bund Fut Mar27', 'Euro-Bobl Fut Mar27', 'Euro-Schatz Fut Mar27', 'Euro-Buxl Fut Mar27', 'Euro-BTP Fut Mar27', 'Euro-OAT Fut Mar27',
+    'Euribor Fut Jun27', 'Euribor Fut Sep27', 'ESTR Fut Dec26', 'SOFR Fut Dec26', 'SOFR Fut Mar27', 'SOFR Fut Jun27', 'SONIA Fut Mar27',
+    'UST 10Y Note Fut', 'UST 5Y Note Fut', 'UST 2Y Note Fut', 'UST Ultra Bond Fut', 'Bund 2.5 2034', 'Bund 2.2 2033', 'BTP 3.1 2033',
+    'OAT 3.0 2035', 'Gilt 4.75 2030', 'Gilt 4.25 2034', 'JGB 10Y Fut', 'Long Gilt Fut Mar27', 'Short Sterling Fut', 'KTB 3Y Fut', 'Aussie 10Y Fut',
+  ];
+  type Node = { edge: string; kids: Node[]; ids: Set<number> };
+  const mk = (edge: string): Node => ({ edge, kids: [], ids: new Set() });
+
+  // Compressed (radix) trie. For "contains" we insert every suffix: a generalized suffix tree, built the simple way.
+  function insert(root: Node, key: string, id: number) {
+    let node = root; node.ids.add(id);
+    while (key) {
+      const kid = node.kids.find((k) => k.edge[0] === key[0]);
+      if (!kid) { const n = mk(key); n.ids.add(id); node.kids.push(n); return; }
+      let i = 0; while (i < kid.edge.length && i < key.length && kid.edge[i] === key[i]) i++;
+      if (i < kid.edge.length) { // split
+        const rest = mk(kid.edge.slice(i)); rest.kids = kid.kids; rest.ids = new Set(kid.ids);
+        kid.edge = kid.edge.slice(0, i); kid.kids = [rest];
+      }
+      kid.ids.add(id); node = kid; key = key.slice(i);
+    }
+  }
+  const prefixTree = mk(''), suffixTree = mk('');
+  NAMES.forEach((n, id) => { const k = n.toLowerCase(); insert(prefixTree, k, id); for (let i = 0; i < k.length; i++) insert(suffixTree, k.slice(i), id); });
+
+  function walk(root: Node, q: string) {
+    const path: string[] = []; let node = root, visited = 1;
+    while (q) {
+      const kid = node.kids.find((k) => k.edge[0] === q[0]); visited += node.kids.length ? 1 : 0;
+      if (!kid) return { path, ids: new Set<number>(), visited };
+      const take = Math.min(kid.edge.length, q.length);
+      if (kid.edge.slice(0, take) !== q.slice(0, take)) return { path, ids: new Set<number>(), visited };
+      path.push(kid.edge.slice(0, take) + (take < kid.edge.length ? '…' : ''));
+      node = kid; q = q.slice(take);
+    }
+    return { path, ids: node.ids, visited };
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-trie]');
+  if (root) {
+    const input = root.querySelector('input')!;
+    const pathEl = root.querySelector('[data-path]')!, resEl = root.querySelector('[data-res]')!;
+    const nodesEl = root.querySelector('[data-nodes]')!, rowsEl = root.querySelector('[data-rows]')!;
+    const barTree = root.querySelector<HTMLElement>('[data-bar-tree]')!;
+    let mode = 'prefix';
+    const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
+    function render() {
+      const q = input.value.toLowerCase().replace(/\s+/g, ' ').trimStart();
+      if (!q) {
+        pathEl.innerHTML = `<span>root has ${prefixTree.kids.length} branches: ${prefixTree.kids.map((k) => `<span class="n">${esc(k.edge.slice(0, 6))}${k.edge.length > 6 ? '…' : ''}</span>`).join(' ')}</span>`;
+        resEl.innerHTML = NAMES.slice(0, 6).map((n) => `<li>${esc(n)}</li>`).join('') + `<li class="empty">…${NAMES.length - 6} more</li>`;
+        nodesEl.textContent = '0'; rowsEl.textContent = String(NAMES.length); barTree.style.width = '0%';
+        return;
+      }
+      const r = walk(mode === 'prefix' ? prefixTree : suffixTree, q);
+      pathEl.innerHTML = `<span>root</span>` + r.path.map((p) => `<span class="arrow">→</span><span class="n">${esc(p)}</span>`).join('') + (r.ids.size ? '' : ' <span>✕ no branch</span>');
+      const ids = [...r.ids].sort((a, b) => a - b);
+      resEl.innerHTML = ids.length
+        ? ids.map((id) => { const n = NAMES[id]; const i = n.toLowerCase().indexOf(q); return `<li>${esc(n.slice(0, i))}<mark>${esc(n.slice(i, i + q.length))}</mark>${esc(n.slice(i + q.length))}</li>`; }).join('')
+        : '<li class="empty">No match. The tree knew after a few steps, without touching every row.</li>';
+      nodesEl.textContent = String(r.visited);
+      rowsEl.textContent = String(NAMES.length);
+      barTree.style.width = `${Math.max(3, (r.visited / NAMES.length) * 100)}%`;
+    }
+    input.addEventListener('input', render);
+    root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+      mode = b.dataset.mode!; root.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render();
+    }));
+    render();
+  }
+</script>

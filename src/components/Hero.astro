@@ -1,0 +1,142 @@
+---
+import site from '../content/site.json';
+const p = site.person;
+---
+<section id="top" class="hero">
+  <canvas class="flow" aria-hidden="true"></canvas>
+  <div class="wrap grid">
+    <div class="copy">
+      <div class="who">
+        <div class="frame">
+          <img src="/me.jpg" alt={`Portrait of ${p.name}`} width="112" height="112" fetchpriority="high"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'initials',textContent:'LK'}))" />
+        </div>
+        <p class="status mono"><span class="dot"></span>{p.status}<br /><span class="loc">{p.location} · ex ION Trading · DTU '23</span></p>
+      </div>
+      <h1>{p.name.split(' ')[0]}<br /><em>{p.name.split(' ')[1]}</em></h1>
+      <p class="headline mono">{p.headline}</p>
+      <p class="summary">{p.summary}</p>
+      <div class="ctas">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="/Lakshay_Kamra_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href={p.links.github} target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="term" role="region" aria-label={`Ask an agent about ${p.first}`}>
+      <div class="bar mono"><i></i><i></i><i></i><span>lakshay-agent · grounded</span></div>
+      <div class="screen">
+        <p class="mono hello">Ask me anything about {p.first}. I only answer from what's on this page, and I show my steps.</p>
+        <div class="trace mono" data-agent-trace aria-live="polite"></div>
+        <div class="suggest" aria-label="Suggested questions">
+          {site.suggested_questions.map((s) => (
+            <button type="button" class="chip" data-ask={s.q} data-target={s.target}>{s.q}</button>
+          ))}
+        </div>
+      </div>
+      <form class="console" data-agent-form autocomplete="off">
+        <label for="ask" class="sr-only">Ask anything about {p.first}</label>
+        <span class="prompt mono" aria-hidden="true">›</span>
+        <input id="ask" name="q" type="text" placeholder={`Ask anything about ${p.first}…`} maxlength="200" />
+        <button class="btn primary" type="submit">Ask</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; padding: clamp(36px, 6vw, 72px) 0 clamp(56px, 8vw, 96px); overflow: hidden; }
+  .flow { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; pointer-events: none;
+    mask-image: radial-gradient(ellipse at 75% 40%, #000 15%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 75% 40%, #000 15%, transparent 70%); }
+  .grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+
+  .who { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .frame { width: 96px; height: 96px; flex: none; border-radius: 26px; overflow: hidden; border: 1px solid var(--line-2);
+    background: linear-gradient(145deg, var(--bg-2), var(--panel)); box-shadow: var(--glow); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame :global(.initials) { width: 100%; height: 100%; display: grid; place-items: center; font: 400 34px/1 var(--serif); color: var(--accent); }
+  .status { margin: 0; font-size: 13px; color: var(--text); line-height: 1.6; }
+  .status .loc { color: var(--faint); font-size: 12px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+  h1 { font: 400 clamp(64px, 9.5vw, 128px)/0.9 var(--serif); letter-spacing: -0.02em; margin: 0 0 20px; }
+  h1 em { color: var(--accent); }
+  .headline { font-size: clamp(12px, 1.2vw, 14px); color: var(--text); margin: 0 0 16px; }
+  .summary { color: var(--muted); font-size: clamp(15px, 1.4vw, 17px); max-width: 50ch; margin: 0 0 26px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .term { display: flex; flex-direction: column; background: color-mix(in srgb, var(--panel) 92%, transparent);
+    border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.55), var(--glow);
+    min-height: 440px; max-height: 560px; overflow: hidden; backdrop-filter: blur(6px); }
+  .bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--faint); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }
+  .bar i:first-child { background: var(--accent); }
+  .bar span { margin-left: 8px; letter-spacing: .04em; }
+  .screen { flex: 1; overflow-y: auto; padding: 20px 18px 8px; display: flex; flex-direction: column; gap: 14px; }
+  .hello { margin: 0; font-size: 13px; color: var(--muted); }
+  .suggest { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .suggest .chip { background: none; cursor: pointer; transition: color .2s, border-color .2s; }
+  .suggest .chip:hover { color: var(--accent); border-color: var(--accent); }
+
+  .trace { font-size: 12.5px; color: var(--muted); }
+  .trace:empty { display: none; }
+  .trace :global(.line) { display: flex; gap: 10px; padding: 2px 0; animation: in .3s ease both; }
+  .trace :global(.line:first-child) { color: var(--text); }
+  .trace :global(.line b) { color: var(--accent); font-weight: 500; white-space: nowrap; }
+  .trace :global(.answer) { font-family: var(--sans); font-size: 15px; color: var(--text); margin-top: 10px;
+    padding: 14px 16px; border-left: 2px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--r-sm) var(--r-sm) 0; animation: in .4s ease both; }
+  .trace :global(.answer a) { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } }
+
+  .console { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-top: 1px solid var(--line); }
+  .console:focus-within { background: var(--accent-soft); }
+  .prompt { color: var(--accent); font-size: 18px; }
+  .console input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font: 400 16px/1.4 var(--sans); padding: 8px 0; }
+  .console input::placeholder { color: var(--faint); }
+  .console .btn { padding: 10px 16px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .term { min-height: 380px; }
+  }
+</style>
+
+<script>
+  // Background: a slow stream of "trades" flowing right, a nod to the trade-processing work.
+  const c = document.querySelector<HTMLCanvasElement>('.hero .flow');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (c) {
+    const ctx = c.getContext('2d')!;
+    let w = 0, h = 0, dpr = 1;
+    type P = { x: number; y: number; v: number; len: number; lane: number };
+    const lanes = 22;
+    let ps: P[] = [];
+    const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#3ddc97';
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ps = Array.from({ length: Math.round(w / 14) }, () => spawn(true));
+    };
+    const spawn = (anywhere = false): P => {
+      const lane = Math.floor(Math.random() * lanes);
+      return { x: anywhere ? Math.random() * w : -40, y: (lane + 0.5) * (h / lanes), v: 0.4 + Math.random() * 1.6, len: 8 + Math.random() * 28, lane };
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      const col = accent();
+      ctx.strokeStyle = col; ctx.lineCap = 'round';
+      for (const p of ps) {
+        p.x += p.v;
+        if (p.x - p.len > w) Object.assign(p, spawn());
+        ctx.globalAlpha = 0.12 + (p.v / 2) * 0.5;
+        ctx.lineWidth = p.v > 1.6 ? 2 : 1;
+        ctx.beginPath(); ctx.moveTo(p.x - p.len, p.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    resize(); draw();
+    addEventListener('resize', () => { resize(); if (reduce) draw(); });
+  }
+</script>

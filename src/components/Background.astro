@@ -1,0 +1,45 @@
+---
+import site from '../content/site.json';
+const ed = site.education;
+const r = site.research;
+---
+<section class="block" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Toolbox &amp; background</p>
+    <h2 class="title">What I <em>work with</em></h2>
+
+    <div class="skills">
+      {site.skills.map((s) => (
+        <div class="sg reveal">
+          <p class="mono k">{s.group}</p>
+          <div class="chips">{s.items.map((i) => <span class="chip">{i}</span>)}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="two">
+      <article class="card reveal" id={r.id}>
+        <p class="mono k">Research · {r.role}</p>
+        <h3>{r.title}</h3>
+        <p class="muted">{r.summary}</p>
+        <p class="mono meta">{r.venue}</p>
+      </article>
+      <article class="card reveal" id={ed.id}>
+        <p class="mono k">Education</p>
+        <h3>{ed.school}</h3>
+        <p class="muted">{ed.degree}</p>
+        <p class="mono meta">{ed.period} · {ed.score}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 32px; margin: 8px 0 56px; }
+  .k { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  h3 { font: 400 26px/1.15 var(--serif); margin: 0 0 10px; }
+  .two p { margin: 0 0 8px; }
+  .meta { font-size: 12px; color: var(--faint); }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+</style>

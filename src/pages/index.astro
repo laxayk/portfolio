@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import Experience from '../components/Experience.astro';
+import AiTrial from '../components/AiTrial.astro';
+import Projects from '../components/Projects.astro';
+import Writing from '../components/Writing.astro';
+import OpenSource from '../components/OpenSource.astro';
+import AgentTeam from '../components/AgentTeam.astro';
+import Background from '../components/Background.astro';
+import Contact from '../components/Contact.astro';
+---
+<Base>
+  <Nav />
+  <main>
+    <Hero />
+    <Stats />
+    <Experience />
+    <AiTrial />
+    <AgentTeam />
+    <Projects />
+    <OpenSource />
+    <Writing />
+    <Background />
+    <Contact />
+  </main>
+  <script>
+    import '../scripts/app.ts';
+  </script>
+</Base>

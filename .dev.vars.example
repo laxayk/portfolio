@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local testing with `npx wrangler pages dev dist`. Never commit the real file.
+GROQ_API_KEY=
+# GROQ_MODEL=openai/gpt-oss-20b

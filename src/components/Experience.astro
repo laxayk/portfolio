@@ -1,0 +1,74 @@
+---
+import site from '../content/site.json';
+import TradeFloor from './demos/TradeFloor.astro';
+import TrieLookup from './demos/TrieLookup.astro';
+const [ion, ...rest] = site.experience;
+---
+<section class="block" id="exp-ion">
+  <div class="wrap">
+    <p class="eyebrow">Experience · {ion.period}</p>
+    <h2 class="title">The trade floor: <em>{ion.company}</em></h2>
+    <p class="lede">{ion.title} · {ion.location}. {ion.domain}. {ion.lede}</p>
+
+    <div class="ion">
+      <ol class="hl">
+        {ion.highlights.map((h, i) => (
+          <li class="card reveal"><span class="n mono">0{i + 1}</span><p>{h}</p></li>
+        ))}
+      </ol>
+      <aside class="side card reveal">
+        <p class="mono k">Stack</p>
+        <div class="chips">{ion.stack.map((s) => <span class="chip">{s}</span>)}</div>
+        <div class="eng-only more">
+          <p class="mono k">Also</p>
+          <ul>{ion.details.map((d) => <li>{d}</li>)}</ul>
+        </div>
+        <p class="mono hint">Switch to <b>Engineer</b> view for more detail.</p>
+      </aside>
+    </div>
+
+    <div class="demos">
+      <TradeFloor />
+      <TrieLookup />
+    </div>
+
+    {rest.map((e) => (
+      <article class="past card reveal" id={e.id}>
+        <div class="head">
+          <div>
+            <h3>{e.company} <span class="muted">· {e.title}</span></h3>
+            <p class="mono meta">{e.period} · {e.location}</p>
+          </div>
+          <div class="chips">{e.stack.map((s) => <span class="chip">{s}</span>)}</div>
+        </div>
+        <ul>{e.highlights.map((h) => <li>{h}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .ion { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+  .hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .hl li { display: flex; gap: 18px; align-items: baseline; }
+  .hl li:hover { border-color: var(--line-2); }
+  .hl p { margin: 0; font-size: 16px; }
+  .n { color: var(--accent); font-size: 12px; flex: none; }
+  .side { position: sticky; top: 80px; }
+  .k { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); margin: 0 0 12px; }
+  .more { margin-top: 22px; }
+  .more ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 8px; }
+  .hint { font-size: 12px; color: var(--faint); margin: 20px 0 0; }
+  :root[data-mode='engineer'] .hint { display: none; }
+  .hint b { color: var(--accent); font-weight: 500; }
+  .demos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+  .demos :global(.demo) { margin-top: 0; }
+  .past { margin-top: 40px; }
+  @media (max-width: 1000px) { .demos { grid-template-columns: 1fr; } }
+  .head { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  h3 { font: 400 30px/1.1 var(--serif); margin: 0 0 6px; }
+  h3 .muted { font-size: 22px; }
+  .meta { font-size: 12px; color: var(--faint); margin: 0; }
+  .past ul { margin: 18px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; }
+  @media (max-width: 860px) { .ion { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

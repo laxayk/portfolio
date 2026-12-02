@@ -1,0 +1,38 @@
+---
+import site from '../content/site.json';
+const p = site.person;
+---
+<section class="block contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>{p.status}</p>
+    <h2 class="title big">Let's build something that <em>has to work.</em></h2>
+    <p class="lede">{p.open_to}</p>
+
+    <div class="row">
+      <button class="btn primary" type="button" data-email-user={p.email_user} data-email-domain={p.email_domain}>
+        <span data-email-label>Copy email</span>
+      </button>
+      <a class="btn" href={p.links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href={p.links.github} target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href={p.links.medium} target="_blank" rel="noopener">Medium ↗</a>
+      <a class="btn" href="/Lakshay_Kamra_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap mono">
+    <span>© {new Date().getFullYear()} {p.name}</span>
+    <span>Built with Astro, and with Claude Code as a pair. Facts only from my own records.</span>
+  </div>
+</footer>
+
+<style>
+  .contact { background: radial-gradient(ellipse at 20% 0%, var(--accent-soft), transparent 60%); }
+  .big { font-size: clamp(44px, 7vw, 96px); max-width: 14ch; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .eyebrow::before { display: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .foot { border-top: 1px solid var(--line); padding: 28px 0 40px; }
+  .foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--faint); }
+</style>

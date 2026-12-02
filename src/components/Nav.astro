@@ -1,0 +1,55 @@
+---
+const links = [
+  ['Work', '#exp-ion'],
+  ['AI', '#ai-rct'],
+  ['Agents', '#agents'],
+  ['Projects', '#projects'],
+  ['Open source', '#oss'],
+  ['Writing', '#writing'],
+  ['Contact', '#contact'],
+];
+---
+<header class="nav">
+  <div class="wrap row">
+    <a class="brand mono" href="#top" aria-label="Back to top">lakshay<span>.</span>kamra</a>
+    <nav aria-label="Sections">
+      {links.map(([label, href]) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="ctrls">
+      <div class="mode" role="group" aria-label="View">
+        <button type="button" data-set-mode="recruiter" aria-pressed="true">Recruiter</button>
+        <button type="button" data-set-mode="engineer" aria-pressed="false">Engineer</button>
+      </div>
+      <button type="button" class="theme" data-theme-toggle aria-label="Toggle light or dark theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line);
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.02em; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; gap: 26px; }
+  nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+  .ctrls { display: flex; align-items: center; gap: 8px; }
+  .mode { display: flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; }
+  .mode button {
+    font: 500 12px/1 var(--mono); border: 0; background: none; color: var(--muted);
+    padding: 7px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .mode button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+  .theme {
+    width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%;
+    border: 1px solid var(--line-2); background: none; color: var(--muted); cursor: pointer;
+  }
+  .theme:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 860px) { nav { display: none; } }
+  @media (max-width: 380px) { .mode button { padding: 7px 8px; } .brand { font-size: 13px; } }
+</style>
