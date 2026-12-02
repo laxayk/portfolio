@@ -42,6 +42,20 @@ function claimsHold(answer: string, notes: string): boolean {
   return terms.every((t) => allowed.has(t.toLowerCase()) || hay.includes(t.toLowerCase()));
 }
 
+// Cite the sections whose notes the answer actually draws on: rank each note by how many of the answer's
+// numbers and longer words it shares, then list the best-matching sections first (at most 2).
+function citeSections(answer: string, chosen: Chunk[]): string[] {
+  const words = new Set((answer.toLowerCase().match(/\d[\d,.]*\d|\d|[a-z][a-z0-9+#.-]{3,}/g) || []));
+  const best = new Map<string, number>();
+  for (const c of chosen) {
+    const own = new Set(c.text.toLowerCase().match(/\d[\d,.]*\d|\d|[a-z][a-z0-9+#.-]{3,}/g) || []);
+    let score = 0;
+    for (const w of words) if (own.has(w)) score += /\d/.test(w) ? 3 : 1;
+    best.set(c.section, Math.max(best.get(c.section) ?? 0, score));
+  }
+  return [...best.entries()].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([id]) => id);
+}
+
 export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   if (!env.GROQ_API_KEY) return json({ ok: false, reason: 'not-configured' });
   const origin = request.headers.get('origin');
@@ -86,7 +100,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     const answer = (data.choices?.[0]?.message?.content || '').trim();
     if (!answer || answer.includes('NO_ANSWER')) return json({ ok: false, reason: 'no-answer' });
     if (!claimsHold(answer, notes)) return json({ ok: false, reason: 'claim-check' });
-    return json({ ok: true, answer, sources: [...new Set(chosen.map((c) => c.section))] });
+    return json({ ok: true, answer, sources: citeSections(answer, chosen) });
   } catch {
     return json({ ok: false, reason: 'timeout' });
   } finally {
