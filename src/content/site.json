@@ -558,19 +558,19 @@
         "from": "legal",
         "to": "founder",
         "via": "repo",
-        "msg": "inbox: CA meeting fact-check (GST, Meta access)"
+        "msg": "inbox: tax and platform-risk fact-check"
       },
       {
         "from": "finance",
         "to": "founder",
         "via": "repo",
-        "msg": "no-GST numbers and free-beta runway"
+        "msg": "unit economics and pricing analysis"
       },
       {
         "from": "founder",
         "to": "build",
         "via": "repo",
-        "msg": "decisions.md: D-018 invite-only beta"
+        "msg": "decisions.md: invite-only beta"
       },
       {
         "from": "marketing",
@@ -582,7 +582,7 @@
         "from": "research",
         "to": "founder",
         "via": "repo",
-        "msg": "inbox: Indian competitor prices"
+        "msg": "inbox: competitor pricing research"
       },
       {
         "from": "founder",

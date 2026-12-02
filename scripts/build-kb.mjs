@@ -6,6 +6,7 @@ const site = JSON.parse(readFileSync(new URL('../src/content/site.json', import.
 const chunks = [];
 const add = (section, title, text, tags = []) => chunks.push({ id: `c${chunks.length}`, section, title, text, tags });
 
+
 const p = site.person;
 add('top', 'About', `${p.summary} ${p.status}. Open to ${p.open_to}`, ['about', 'summary', 'available', 'hire']);
 add('contact', 'Availability', `${p.name} is ${p.status.toLowerCase()}. Open to ${p.open_to} Based in ${p.location}.`, ['available', 'notice', 'location', 'relocate', 'remote', 'contact']);
@@ -44,3 +45,53 @@ for (const s of site.skills) add('skills', `${s.group} skills`, `${s.group}: ${s
 mkdirSync(new URL('../public/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../public/kb.json', import.meta.url), JSON.stringify({ built: new Date().toISOString(), chunks }, null, 0));
 console.log(`kb.json: ${chunks.length} chunks`);
+
+// ---- llms.txt and resume.json: generated from the same site.json so they never drift. No phone, address or email. ----
+const base = 'https://lakshaykamra.pages.dev';
+const lines = [
+  `# ${p.name}`,
+  `> ${p.headline}. ${p.status}. Based in ${p.location}.`,
+  '',
+  p.summary,
+  '',
+  `Open to: ${p.open_to}`,
+  '',
+  '## Experience',
+  ...site.experience.map((e) => `- ${e.title}, ${e.company} (${e.period}): ${e.lede} ${e.highlights.join(' ')}`),
+  '',
+  '## Projects',
+  ...site.projects.map((x) => `- ${x.name} (${x.kind}): ${x.tagline} Stack: ${x.stack.join(', ')}.${x.repo ? ` Code: ${x.repo}` : ''}${x.live ? ` Live: ${x.live}` : ''}`),
+  '',
+  `## ${site.agent_team.title}`,
+  site.agent_team.lede,
+  '',
+  '## Open source',
+  ...site.open_source.prs.map((x) => `- ${x.repo}: ${x.title} (${x.state}). ${x.url}`),
+  '',
+  '## Writing',
+  ...site.writing.posts.map((x) => `- ${x.title} (${x.paper}): ${x.url}`),
+  '',
+  '## Skills',
+  ...site.skills.map((s) => `- ${s.group}: ${s.items.join(', ')}`),
+  '',
+  `## Education\n- ${site.education.degree}, ${site.education.school}, ${site.education.period}, ${site.education.score}`,
+  '',
+  `## Links\n- Site: ${base}\n- LinkedIn: ${p.links.linkedin}\n- GitHub: ${p.links.github}\n- Medium: ${p.links.medium}\n- Résumé: ${base}/Lakshay_Kamra_Resume.pdf`,
+  '',
+  'Contact: use the "Copy email" button on the site (the address is not published here).',
+  '',
+];
+writeFileSync(new URL('../public/llms.txt', import.meta.url), lines.join('\n'));
+
+const jr = {
+  $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
+  basics: { name: p.name, label: 'Software Engineer', url: base, summary: p.summary, location: { city: 'Delhi', countryCode: 'IN' },
+    profiles: [{ network: 'LinkedIn', url: p.links.linkedin }, { network: 'GitHub', url: p.links.github }, { network: 'Medium', url: p.links.medium }] },
+  work: site.experience.map((e) => ({ name: e.company, position: e.title, location: e.location, summary: e.lede, highlights: e.highlights })),
+  education: [{ institution: site.education.school, studyType: 'B.Tech', area: 'Mathematics and Computing', score: site.education.score, startDate: '2019', endDate: '2023' }],
+  skills: site.skills.map((s) => ({ name: s.group, keywords: s.items })),
+  projects: site.projects.map((x) => ({ name: x.name, description: x.tagline, highlights: x.points, keywords: x.stack, ...(x.repo || x.live ? { url: x.live || x.repo } : {}) })),
+  publications: [{ name: site.research.title, publisher: site.research.venue, summary: site.research.summary }],
+};
+writeFileSync(new URL('../public/resume.json', import.meta.url), JSON.stringify(jr, null, 2));
+console.log('llms.txt and resume.json written');

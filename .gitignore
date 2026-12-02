@@ -5,3 +5,5 @@ dist/
 .dev.vars
 .DS_Store
 public/kb.json
+public/llms.txt
+public/resume.json
