@@ -41,6 +41,8 @@ const tok = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9+#
 const SECTION_TOOL: Record<string, string> = { exp: 'search_experience', proj: 'search_projects', 'ai-rct': 'search_ai_work', writing: 'search_writing', edu: 'search_background', research: 'search_background', skills: 'search_skills', contact: 'lookup_availability', agents: 'search_agent_team', oss: 'search_open_source', top: 'lookup_profile' };
 const toolFor = (section: string) => SECTION_TOOL[section] || SECTION_TOOL[section.split('-')[0]] || 'search_profile';
 
+const LABELS: Record<string, string> = { 'exp-ion': 'ION Trading', 'exp-flam': 'Flam', 'ai-rct': 'AI trial', agents: 'Agent team', oss: 'Open source', writing: 'Writing', skills: 'Skills', contact: 'Availability', top: 'About', 'edu-dtu': 'Education', 'research-rl': 'Research', 'proj-flowsync': 'FlowSync Triage', 'proj-reelinker': 'Reelinker', 'proj-whyfi': 'WhyFi AI', 'proj-blog': 'Blog Agent', 'proj-aadat': 'Aadat', 'proj-splitmint': 'SplitMint' };
+const label = (id: string) => LABELS[id] || id;
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
 
@@ -148,7 +150,7 @@ export function createAgent(opts: { form: HTMLFormElement; trace: HTMLElement; c
       const a = document.createElement('div');
       a.className = 'answer';
       const secs = ai.sources.length ? ai.sources : [hits[0].c.section];
-      a.innerHTML = `${escapeHtml(ai.answer)}<br />${secs.slice(0, 2).map((id, i) => `<a href="#${id}" data-cite="${id}">${i ? 'also: ' : 'source: '}${escapeHtml(id.replace(/^(exp|proj|edu|research)-/, ''))} ↓</a>`).join(' &nbsp;·&nbsp; ')}`;
+      a.innerHTML = `${escapeHtml(ai.answer)}<br />${secs.slice(0, 2).map((id, i) => `<a href="#${id}" data-cite="${id}">${i ? 'also: ' : 'source: '}${escapeHtml(label(id))} ↓</a>`).join(' &nbsp;·&nbsp; ')}`;
       trace.appendChild(a);
       a.querySelectorAll<HTMLAnchorElement>('[data-cite]').forEach((l) => l.addEventListener('click', (e) => { e.preventDefault(); cite(l.dataset.cite!); }));
       return;
