@@ -3,18 +3,20 @@
   "person": {
     "name": "Lakshay Kamra",
     "first": "Lakshay",
-    "headline": "Software Engineer · Java · Spring · Angular · AI Agents",
+    "headline": "Backend-heavy Full Stack Engineer · Java · Spring · Angular · AI Agents",
     "location": "Delhi, India",
     "status": "Available immediately",
     "open_to": "SDE 2 / SDE 3 / Senior, Backend, Full Stack and Forward Deployed Engineer roles. Delhi NCR, Bengaluru, Hyderabad, remote, or abroad.",
-    "summary": "I build systems where performance, scale and reliability actually matter. For almost four years I worked on trade processing, risk and workflow systems for global financial markets at ION Trading. Outside work I build guarded LLM agents, and a product run by a team of Claude agents.",
+    "summary": "I build high-throughput Java and Spring backends (400–500 trades/sec at ION Trading) and guarded LLM agents. 3 years 9 months shipping trade processing, risk and workflow systems for global financial markets, end to end. Outside work I build agents, and a product run by a team of Claude agents.",
     "email_user": "kaylakshay",
     "email_domain": "gmail.com",
     "links": {
       "linkedin": "https://www.linkedin.com/in/lakshay-kamra-133451193/",
       "github": "https://github.com/laxayk",
       "medium": "https://medium.com/@kaylakshay"
-    }
+    },
+    "targets": "SDE 2 · Senior Backend · FDE",
+    "since": "Left ION Trading in Sep 2026, so there is no notice period. Since then: Reelinker, open-source patches and system-design writing. Open to relocation; roles abroad need visa sponsorship."
   },
   "stats": [
     {
@@ -32,7 +34,7 @@
     {
       "value": "3×",
       "unit": "faster with AI",
-      "label": "same scope in 20 h vs 60 h, internal randomised trial",
+      "label": "20 h vs 60 h on the same scope, in ION's internal AI trial",
       "source": "ai-rct"
     },
     {
@@ -53,7 +55,7 @@
       "lede": "Trade processing, risk, position management and workflow systems for global financial markets.",
       "highlights": [
         "Built and optimised bulk trade processing and Sales-to-Trader workflows at 400–500 trades/sec on a multithreaded backend run by workflow dispatchers and rule engines.",
-        "Rebuilt lookup services for static business entities on concurrent radix and suffix trees: lookup latency down 95%, up to 99% of read traffic moved off the database.",
+        "Optimised lookup services for static business entities on concurrent radix and suffix trees: lookup latency down 95%, up to 99% of read traffic moved off the database.",
         "Designed and delivered an end-to-end Volume Anomaly Detection system for Cleared Derivatives (Java/Spring, REST, React/TypeScript, WebSockets, queues, caching): one dashboard for system health and trade volumes across clients.",
         "In an internal randomised control trial on AI-assisted development, built Trade Entry, Trade Server and Position Lite end to end in 20 hours with AI; the same scope took 60 hours without it."
       ],
@@ -88,9 +90,9 @@
       "period": "Sep 2021 – May 2022",
       "location": "Bengaluru",
       "domain": "Augmented reality",
-      "lede": "Built FlamApp's AR experiences for iOS and Android; the app grew to 500K+ downloads.",
+      "lede": "Built AR experiences for FlamApp on iOS and Android; the app reached 500K+ downloads.",
       "highlights": [
-        "Developed FlamApp for iOS and Android in Unity, an AR app that scaled to 500K+ downloads.",
+        "Developed AR experiences for FlamApp (iOS and Android, Unity). The app scaled to 500K+ downloads.",
         "Led R&D at Flam's Innovation Labs: AR prototypes across stacks, shown to investors and visitors.",
         "Designed and built an SDK for the AR module so other apps could reuse its AR capabilities."
       ],
@@ -107,7 +109,7 @@
   "ai": {
     "id": "ai-rct",
     "title": "Building with AI, measured",
-    "lede": "ION ran an internal randomised control trial on AI-assisted development. I built the same scope (Trade Entry, Trade Server and Position Lite: ION Framework + Java backend, Angular/TypeScript frontend) both ways.",
+    "lede": "ION ran an internal randomised control trial on AI-assisted development. The same scope (Trade Entry, Trade Server and Position Lite: ION Framework + Java backend, Angular/TypeScript frontend) took 60 hours without AI and 20 hours with it.",
     "without_hours": 60,
     "with_hours": 20,
     "workflow": [
@@ -158,13 +160,13 @@
     {
       "id": "proj-reelinker",
       "name": "Reelinker",
-      "kind": "Product · live",
+      "kind": "Product · invite-only beta",
       "tagline": "Sends the link to everyone who asks for it in an Instagram reel's comments, and shows what each reel produced.",
       "points": [
         "A flow engine handles keyword matching and runs each conversation as a step state machine; a webhook receiver with signature checks feeds a job queue and worker.",
         "An LLM intent classifier catches comments that don't use the exact keyword (\"send it\", \"kaise milega\").",
-        "Encrypted access tokens, magic-link sign-in, Razorpay plans, CI on GitHub Actions.",
-        "Live since v0.1.0 (16 Nov 2026); now at v0.3.7 with an invite-only beta."
+        "Encrypted access tokens, magic-link sign-in, Razorpay billing (verified in test mode), CI on GitHub Actions.",
+        "Live at reelinker.com since 16 Nov 2026; now v0.3.7. It is an invite-only beta and premium plans are free during it."
       ],
       "stack": [
         "Next.js",
@@ -177,27 +179,6 @@
       ],
       "live": "https://reelinker.com",
       "accent": "#ff6fae"
-    },
-    {
-      "id": "proj-whyfi",
-      "name": "WhyFi AI",
-      "kind": "AI financial copilot",
-      "tagline": "Conversational AI over your own financial data: spending, savings, investments and decisions.",
-      "points": [
-        "Service boundaries for users, transactions, analytics, conversations and recommendations.",
-        "PDF statement import → categorised transactions → budgets, goals, affordability checks and subscriptions.",
-        "The conversation flow goes intent detection → context retrieval → prompt → LLM → an answer grounded in the user's own numbers.",
-        "Chat cost safeguards and a free-tier AI limit; auth hardening."
-      ],
-      "stack": [
-        "Angular",
-        "Spring Boot",
-        "Python/FastAPI",
-        "PostgreSQL",
-        "Redis",
-        "Vector memory"
-      ],
-      "accent": "#f5b84b"
     },
     {
       "id": "proj-blog",
@@ -219,6 +200,28 @@
       "accent": "#5cc8ff"
     },
     {
+      "id": "proj-whyfi",
+      "name": "WhyFi AI",
+      "kind": "AI financial copilot",
+      "tagline": "Conversational AI over your own financial data: spending, savings, investments and decisions.",
+      "points": [
+        "Service boundaries for users, transactions, analytics, conversations and recommendations.",
+        "PDF statement import → categorised transactions → budgets, goals, affordability checks and subscriptions.",
+        "The conversation flow goes intent detection → context retrieval → prompt → LLM → an answer grounded in the user's own numbers.",
+        "Chat cost safeguards and a free-tier AI limit; auth hardening."
+      ],
+      "stack": [
+        "Angular",
+        "Spring Boot",
+        "Python/FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Vector memory"
+      ],
+      "accent": "#f5b84b",
+      "compact": true
+    },
+    {
       "id": "proj-aadat",
       "name": "Aadat",
       "kind": "Habits · mobile",
@@ -238,7 +241,8 @@
         "Reanimated"
       ],
       "repo": "https://github.com/laxayk/Aadat",
-      "accent": "#ff8a5c"
+      "accent": "#ff8a5c",
+      "compact": true
     },
     {
       "id": "proj-splitmint",
@@ -260,7 +264,8 @@
         "GitHub Actions"
       ],
       "repo": "https://github.com/laxayk/SplitMint",
-      "accent": "#3ddc97"
+      "accent": "#3ddc97",
+      "compact": true
     }
   ],
   "writing": {
@@ -343,7 +348,8 @@
         "Microservices",
         "REST",
         "WebSockets",
-        "Kafka / queues",
+        "Kafka",
+        "Message queues",
         "Redis / caching",
         "Multithreading",
         "PostgreSQL"
@@ -414,7 +420,7 @@
   ],
   "open_source": {
     "title": "Open source",
-    "lede": "Fixes to database drivers used in production, each with regression tests.",
+    "lede": "1 merged, 2 in review. Fixes to database drivers used in production, each with regression tests.",
     "prs": [
       {
         "id": "oss-py-1274",
@@ -447,8 +453,8 @@
   },
   "agent_team": {
     "id": "agents",
-    "title": "A company run by Claude agents",
-    "lede": "Reelinker is built and run by ten Claude Code agents. Each one has a written charter, its own system prompt, and the folders it may write to. They hand work over through the GitHub repo, which is their shared memory, and message each other directly for quick handoffs.",
+    "title": "A team of ten Claude agents",
+    "lede": "I designed a team of ten Claude Code agents to build and run Reelinker. Each has a written charter, its own system prompt and the folders it may write to. They hand work over through the GitHub repo, which is their shared memory, and message each other directly for quick handoffs. The repo is private, so I'm happy to walk through it on a call.",
     "stats": [
       {
         "v": "10",

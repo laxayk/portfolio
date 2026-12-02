@@ -9,7 +9,7 @@ const add = (section, title, text, tags = []) => chunks.push({ id: `c${chunks.le
 
 const p = site.person;
 add('top', 'About', `${p.summary} ${p.status}. Open to ${p.open_to}`, ['about', 'summary', 'available', 'hire']);
-add('contact', 'Availability', `${p.name} is ${p.status.toLowerCase()}. Open to ${p.open_to} Based in ${p.location}.`, ['available', 'notice', 'location', 'relocate', 'remote', 'contact']);
+add('contact', 'Availability', `${p.name} is ${p.status.toLowerCase()}. Open to ${p.open_to} Based in ${p.location}. ${p.since}`, ['available', 'notice', 'location', 'relocate', 'remote', 'contact']);
 
 for (const e of site.experience) {
   add(e.id, `${e.title}, ${e.company}`, `${e.company} (${e.period}, ${e.location}). ${e.domain}. ${e.lede}`, [e.company, ...e.stack]);

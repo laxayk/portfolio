@@ -11,16 +11,16 @@ import SplitDemo from './demos/SplitDemo.astro';
 
     <div class="grid">
       {site.projects.map((p, i) => (
-        <article class={`proj card reveal ${['proj-flowsync', 'proj-splitmint'].includes(p.id) ? 'feature' : ''}`} id={p.id} style={`--pc:${p.accent}`}>
+        <article class={`proj card reveal ${['proj-flowsync', 'proj-splitmint'].includes(p.id) ? 'feature' : ''} ${p.compact ? 'compact' : ''}`} id={p.id} style={`--pc:${p.accent}`}>
           <header>
             <p class="kind mono">{p.kind}</p>
             <h3>{p.name}</h3>
           </header>
           <p class="tag">{p.tagline}</p>
-          <ul class="pts">
+          {!p.compact && <ul class="pts">
             {p.points.slice(0, 3).map((pt) => <li>{pt}</li>)}
             {p.points.slice(3).map((pt) => <li class="eng-only">{pt}</li>)}
-          </ul>
+          </ul>}
           {p.note && <p class="note mono eng-only">{p.note}</p>}
           <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>
           {p.id === 'proj-flowsync' && <FlowSyncDemo />}
@@ -39,6 +39,8 @@ import SplitDemo from './demos/SplitDemo.astro';
 <style>
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .proj.feature { grid-column: 1 / -1; }
+  .proj.compact { gap: 10px; }
+  .proj.compact h3 { font-size: 28px; }
   .proj { position: relative; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
   .proj::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--pc); opacity: .9; }
   .proj:hover { border-color: color-mix(in srgb, var(--pc) 55%, var(--line)); transform: translateY(-2px);

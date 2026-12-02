@@ -10,7 +10,7 @@ const pos = Object.fromEntries(t.agents.map((a, i) => {
 <section class="block" id="agents">
   <div class="wrap">
     <p class="eyebrow">Multi-agent system · Reelinker</p>
-    <h2 class="title">A company run by <em>Claude agents</em></h2>
+    <h2 class="title">A team of <em>ten Claude agents</em></h2>
     <p class="lede">{t.lede}</p>
 
     <div class="stats">
@@ -32,7 +32,7 @@ const pos = Object.fromEntries(t.agents.map((a, i) => {
         </g>
         <circle class="packet" data-packet r="6" cx={C} cy={C} />
         {t.agents.map((a) => (
-          <g class="node" data-node={a.key} tabindex="0" role="button" aria-label={`${a.name} agent`} transform={`translate(${pos[a.key].x} ${pos[a.key].y})`}>
+          <g class={`node ${a.commits === 0 ? 'idle' : ''}`} data-node={a.key} tabindex="0" role="button" aria-label={`${a.name} agent`} transform={`translate(${pos[a.key].x} ${pos[a.key].y})`}>
             <circle r="40" />
             <text y="5">{a.name}</text>
           </g>
@@ -76,6 +76,8 @@ const pos = Object.fromEntries(t.agents.map((a, i) => {
   .packet { fill: #c79bff; filter: drop-shadow(0 0 6px #c79bff); opacity: 0; }
   .packet:global(.direct) { fill: #5cc8ff; filter: drop-shadow(0 0 6px #5cc8ff); }
   .node { cursor: pointer; outline: none; }
+  .node.idle { opacity: .5; }
+  .node.idle circle { stroke-dasharray: 4 4; }
   .node circle { fill: var(--panel); stroke: var(--line-2); stroke-width: 1.5; transition: stroke .3s, fill .3s; }
   .node text { font: 500 12px var(--sans); fill: var(--text); text-anchor: middle; pointer-events: none; }
   .node:hover circle, .node:focus-visible circle, .node:global(.sel) circle { stroke: #c79bff; }
@@ -160,7 +162,7 @@ const pos = Object.fromEntries(t.agents.map((a, i) => {
       root.querySelectorAll('.node').forEach((n) => n.classList.toggle('sel', n === node(k)));
       root.querySelector('[data-who-name]')!.textContent = a.name;
       root.querySelector('[data-who-job]')!.textContent = a.job;
-      root.querySelector('[data-who-commits]')!.textContent = a.commits ? `${a.commits} commits tagged [${a.name.split(' ')[0]}] so far` : 'Not active yet';
+      root.querySelector('[data-who-commits]')!.textContent = a.commits ? `${a.commits} commits tagged [${a.name.split(" ")[0]}] so far` : "Not started yet: this agent is planned but has no work in the repo.";
     };
     root.querySelectorAll<SVGGElement>('[data-node]').forEach((n) => {
       n.addEventListener('click', () => select(n.dataset.node!));

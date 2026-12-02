@@ -11,7 +11,7 @@ const p = site.person;
           <img src="/me.jpg" alt={`Portrait of ${p.name}`} width="112" height="112" fetchpriority="high"
             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'initials',textContent:'LK'}))" />
         </div>
-        <p class="status mono"><span class="dot"></span>{p.status}<br /><span class="loc">{p.location} · ex ION Trading · DTU '23</span></p>
+        <p class="status mono"><span class="dot"></span>{p.status} · {p.targets}<br /><span class="loc">{p.location} · ex ION Trading · DTU '23</span></p>
       </div>
       <h1>{p.name.split(' ')[0]}<br /><em>{p.name.split(' ')[1]}</em></h1>
       <p class="headline mono">{p.headline}</p>
@@ -19,6 +19,7 @@ const p = site.person;
       <div class="ctas">
         <a class="btn primary" href="#contact">Get in touch</a>
         <a class="btn" href="/Lakshay_Kamra_Resume.pdf" download="Lakshay_Kamra_Resume.pdf">Resume (PDF) ↓</a>
+        <a class="btn" href={p.links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href={p.links.github} target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>

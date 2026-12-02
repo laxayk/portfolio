@@ -2,21 +2,21 @@
 const links = [
   ['Work', '#exp-ion'],
   ['AI', '#ai-rct'],
-  ['Agents', '#agents'],
   ['Projects', '#projects'],
   ['Open source', '#oss'],
+  ['Agents', '#agents'],
   ['Writing', '#writing'],
   ['Contact', '#contact'],
 ];
 ---
 <header class="nav">
   <div class="wrap row">
-    <a class="brand mono" href="#top" aria-label="Back to top">lakshay<span>.</span>kamra</a>
+    <a class="brand mono" href="#top" aria-label="lakshay.kamra, back to top">lakshay<span>.</span>kamra</a>
     <nav aria-label="Sections">
       {links.map(([label, href]) => <a href={href}>{label}</a>)}
     </nav>
     <div class="ctrls">
-      <div class="mode" role="group" aria-label="View">
+      <div class="mode" role="group" aria-label="View" title="Engineer view shows more detail">
         <button type="button" data-set-mode="recruiter" aria-pressed="true">Recruiter</button>
         <button type="button" data-set-mode="engineer" aria-pressed="false">Engineer</button>
       </div>
