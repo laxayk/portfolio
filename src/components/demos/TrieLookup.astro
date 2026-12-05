@@ -25,8 +25,9 @@
 
 <style>
   .modes { display: flex; gap: 6px; text-transform: none; letter-spacing: 0; }
-  .path { min-height: 30px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 12px 0; font-size: 12px; line-height: 1.2; row-gap: 6px; color: var(--faint); }
-  .path :global(span.n) { padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+  .path { min-height: 30px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 12px 0; font-size: 12px; line-height: 1.2; gap: 6px 4px; color: var(--faint); }
+  .path :global(span) { white-space: nowrap; }
+  .path :global(span.n) { display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
   .path :global(span.arrow) { color: var(--faint); }
   .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
   .res { list-style: none; margin: 0; padding: 0; font-size: 13px; display: grid; gap: 4px; max-height: 210px; overflow: auto; align-content: start; }
@@ -94,7 +95,7 @@
     function render() {
       const q = input.value.toLowerCase().replace(/\s+/g, ' ').trimStart();
       if (!q) {
-        pathEl.innerHTML = `<span>root has ${prefixTree.kids.length} branches: ${prefixTree.kids.map((k) => `<span class="n">${esc(k.edge.slice(0, 6))}${k.edge.length > 6 ? '…' : ''}</span>`).join(' ')}</span>`;
+        pathEl.innerHTML = `<span>root has ${prefixTree.kids.length} branches:</span>` + prefixTree.kids.map((k) => `<span class="n">${esc(k.edge.slice(0, 6))}${k.edge.length > 6 ? '…' : ''}</span>`).join('');
         resEl.innerHTML = NAMES.slice(0, 6).map((n) => `<li>${esc(n)}</li>`).join('') + `<li class="empty">…${NAMES.length - 6} more</li>`;
         nodesEl.textContent = '0'; rowsEl.textContent = String(NAMES.length); barTree.style.width = '0%';
         return;
