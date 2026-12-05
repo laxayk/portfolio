@@ -390,24 +390,28 @@
   ],
   "suggested_questions": [
     {
+      "q": "Can he do system design?",
+      "target": "topic:system-design"
+    },
+    {
+      "q": "Why should we hire him?",
+      "target": "topic:why-hire"
+    },
+    {
       "q": "Show me the trading work",
       "target": "exp-ion"
     },
     {
+      "q": "What has he built with AI?",
+      "target": "topic:ai"
+    },
+    {
+      "q": "How strong is his backend?",
+      "target": "topic:backend"
+    },
+    {
       "q": "Tell me about the agent team",
       "target": "agents"
-    },
-    {
-      "q": "What has he built with AI?",
-      "target": "proj-flowsync"
-    },
-    {
-      "q": "How much faster is he with AI?",
-      "target": "ai-rct"
-    },
-    {
-      "q": "Can he do system design?",
-      "target": "writing"
     },
     {
       "q": "Any open-source work?",
@@ -610,5 +614,342 @@
       "No invented facts: every number needs a source and a date; guesses are marked as assumptions.",
       "Pick the model by the task: Opus for decisions and risky code, Sonnet for features, Haiku for small fixes."
     ]
-  }
+  },
+  "topics": [
+    {
+      "id": "system-design",
+      "title": "System design",
+      "tags": [
+        "system design",
+        "architecture",
+        "design",
+        "designs",
+        "distributed",
+        "scalable",
+        "scalability",
+        "scale",
+        "principles",
+        "trade-offs",
+        "tradeoffs",
+        "architect",
+        "fundamentals"
+      ],
+      "cites": [
+        "exp-ion",
+        "proj-flowsync",
+        "writing"
+      ],
+      "text": "Yes, and he has done it in production, not just on paper. At ION Trading he designed and delivered a Volume Anomaly Detection system end to end (Java/Spring, REST, React/TypeScript, WebSockets, queues and caching), optimised lookup services with concurrent radix and suffix trees (95% lower latency, up to 99% of reads off the database), and built bulk trade workflows at 400–500 trades/sec on a multithreaded backend run by workflow dispatchers and rule engines. Outside work he designs agent systems such as FlowSync Triage (a rules-only safety gate, validated JSON, read-only tools, a claim check and human approval) and Reelinker (webhook ingestion, a job queue and a flow engine). He also studies the principles behind large systems: his series of articles breaks down GFS, Kafka, Dynamo, Facebook’s cache and Instagram, with a focus on designing for the workload and weighing availability against consistency."
+    },
+    {
+      "id": "why-hire",
+      "title": "Why hire him",
+      "tags": [
+        "hire",
+        "why",
+        "strengths",
+        "strength",
+        "standout",
+        "good",
+        "fit",
+        "best",
+        "recommend",
+        "impressive",
+        "unique",
+        "pitch",
+        "summary",
+        "overview",
+        "introduce",
+        "who",
+        "background"
+      ],
+      "cites": [
+        "exp-ion",
+        "ai-rct",
+        "proj-reelinker",
+        "contact"
+      ],
+      "text": "Lakshay is a backend-heavy full-stack engineer with 3 years 9 months in capital markets who also builds guarded AI agents. At ION Trading he shipped trade processing and risk systems at 400–500 trades/sec, cut lookup latency by 95%, and delivered 20+ major enhancements and 200+ merge requests, owning features from requirements to production support. He uses AI as an engineering tool (20 hours instead of 60 on the same scope in ION’s internal trial), and outside work he built FlowSync Triage, Reelinker (live as an invite-only beta) and a team of ten Claude agents that run it. He is available immediately and open to SDE 2, SDE 3, Senior, Backend, Full Stack and Forward Deployed Engineer roles."
+    },
+    {
+      "id": "backend",
+      "title": "Backend engineering",
+      "tags": [
+        "backend",
+        "back-end",
+        "java",
+        "spring",
+        "microservices",
+        "rest",
+        "api",
+        "apis",
+        "server",
+        "concurrency",
+        "multithreading",
+        "multithreaded",
+        "database",
+        "databases",
+        "sql",
+        "postgres",
+        "postgresql",
+        "queue",
+        "queues",
+        "kafka",
+        "caching",
+        "cache"
+      ],
+      "cites": [
+        "exp-ion",
+        "proj-splitmint",
+        "proj-flowsync"
+      ],
+      "text": "Backend is his core strength. At ION Trading he worked in Java and Spring on high-throughput, multithreaded services: bulk trade processing at 400–500 trades/sec, concurrent radix and suffix tree lookups, and a Volume Anomaly Detection backend with REST APIs, WebSockets, queues and caching. His own projects show the same habits: SplitMint uses Spring Boot 3 (Java 21), Spring Security with JWT, Flyway and PostgreSQL, with money stored as integer minor units and idempotent creates, and FlowSync Triage uses Java 21 virtual-thread workers, validated JSON and per-stage latency stats. He also works in Node.js and TypeScript, and backs his code with tests (JUnit 5, Robot Framework)."
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend and full stack",
+      "tags": [
+        "frontend",
+        "front-end",
+        "ui",
+        "ux",
+        "angular",
+        "react",
+        "typescript",
+        "javascript",
+        "web",
+        "fullstack",
+        "full-stack",
+        "mobile",
+        "native",
+        "next.js",
+        "nextjs",
+        "expo",
+        "interface"
+      ],
+      "cites": [
+        "exp-ion",
+        "proj-splitmint",
+        "proj-reelinker"
+      ],
+      "text": "He is genuinely full stack. At ION Trading he worked on React and Angular web apps and .NET/C# plugins in a server-driven UI architecture, reducing the clicks needed to create trades and adding batch commits of business attributes to the server; the Volume Anomaly Detection dashboard used React and TypeScript with WebSockets. On his own he built mobile apps in React Native (Expo) for SplitMint and Aadat, including swipe-to-complete that rolls back if a save fails, and Reelinker’s web app in Next.js and TypeScript."
+    },
+    {
+      "id": "ai",
+      "title": "AI and agents",
+      "tags": [
+        "ai",
+        "llm",
+        "llms",
+        "genai",
+        "generative",
+        "agent",
+        "agents",
+        "claude",
+        "copilot",
+        "prompt",
+        "rag",
+        "ml",
+        "machine",
+        "model",
+        "models",
+        "guardrails",
+        "agentic"
+      ],
+      "cites": [
+        "ai-rct",
+        "proj-flowsync",
+        "agents",
+        "proj-blog"
+      ],
+      "text": "AI is a real part of how he builds, in three ways. First, as a tool: he uses Claude Code daily at ION, and in ION’s internal randomised trial the same scope took 20 hours with AI versus 60 without. Second, as guarded agents: FlowSync Triage runs rules before the model, validates the model’s JSON with a keyword fallback, gives the agent read-only tools, checks claims against sources and requires human approval before anything is sent. Third, as an orchestrator of agents: Reelinker is built and run by ten Claude Code agents with written charters, shared memory in the GitHub repo and escalation rules, and his Blog Agent drafts posts in an author’s voice with approval checkpoints. The chat on this page is built the same way, answering only from verified facts."
+    },
+    {
+      "id": "ownership",
+      "title": "Ownership and teamwork",
+      "tags": [
+        "ownership",
+        "own",
+        "owns",
+        "impact",
+        "leadership",
+        "lead",
+        "collaboration",
+        "collaborate",
+        "team",
+        "teamwork",
+        "communication",
+        "stakeholders",
+        "mentor",
+        "review",
+        "reviews",
+        "production",
+        "support",
+        "responsibility",
+        "initiative",
+        "reliable"
+      ],
+      "cites": [
+        "exp-ion"
+      ],
+      "text": "He owns work end to end. At ION Trading he took features from requirements, design and estimates through implementation, testing, deployment and production support, working directly with business analysts and product owners. He delivered 20+ major enhancements (including porting legacy C++ functionality to Java), resolved 150+ client issues, contributed 200+ merge requests and did in-depth code reviews for architecture, performance and maintainability. Outside work he took Reelinker from nothing to a live invite-only beta."
+    },
+    {
+      "id": "quality",
+      "title": "Quality and testing",
+      "tags": [
+        "testing",
+        "tests",
+        "test",
+        "quality",
+        "reliability",
+        "ci",
+        "cd",
+        "cicd",
+        "automation",
+        "qa",
+        "bugs",
+        "robust",
+        "pipeline",
+        "jenkins",
+        "regression"
+      ],
+      "cites": [
+        "exp-ion",
+        "oss",
+        "agents"
+      ],
+      "text": "Quality is built into how he works. At ION Trading he maintained Jenkins CI/CD pipelines and Robot Framework acceptance tests and gave in-depth code reviews. His own projects use GitHub Actions CI and JUnit 5, with safeguards such as server-side validation, idempotent creates and integer money amounts, and his open-source fixes to the ScyllaDB drivers each come with regression tests. In Reelinker’s agent team, a QA agent writes the go/no-go before every release behind a CI gate."
+    },
+    {
+      "id": "domain",
+      "title": "Finance and trading domain",
+      "tags": [
+        "fintech",
+        "finance",
+        "financial",
+        "trading",
+        "trade",
+        "capital",
+        "markets",
+        "derivatives",
+        "fixed",
+        "income",
+        "payments",
+        "money",
+        "domain",
+        "banking",
+        "investment",
+        "investments"
+      ],
+      "cites": [
+        "exp-ion",
+        "proj-splitmint",
+        "proj-whyfi"
+      ],
+      "text": "Finance is his home domain. For 3 years 9 months at ION Trading he built trade processing, risk, position management and workflow systems for global financial markets across Fixed Income and Cleared Derivatives. Outside work he built SplitMint (money stored as integer minor units with deterministic rounding, suggested settlements and two-sided payment confirmation), worked on WhyFi AI, an AI financial copilot, and added Razorpay billing to Reelinker."
+    },
+    {
+      "id": "fde",
+      "title": "Forward-deployed and customer-facing work",
+      "tags": [
+        "fde",
+        "forward",
+        "deployed",
+        "customer",
+        "customers",
+        "client",
+        "clients",
+        "integration",
+        "integrations",
+        "consulting",
+        "solutions",
+        "facing",
+        "webhook",
+        "webhooks"
+      ],
+      "cites": [
+        "exp-ion",
+        "proj-reelinker",
+        "proj-flowsync"
+      ],
+      "text": "He suits forward-deployed work because he pairs hands-on engineering with direct work with users and stakeholders. At ION Trading he worked closely with business analysts, product owners and other teams, resolved 150+ client issues and provided production support. He has built integrations end to end, including Reelinker’s Instagram Graph API webhooks and sending flows, FlowSync’s IMAP mail ingestion, and AI agents with tool calling, validation and human approval."
+    },
+    {
+      "id": "experience",
+      "title": "Experience and level",
+      "tags": [
+        "experience",
+        "years",
+        "senior",
+        "seniority",
+        "level",
+        "sde",
+        "sde2",
+        "sde3",
+        "junior",
+        "tenure",
+        "career",
+        "education",
+        "degree",
+        "college",
+        "university"
+      ],
+      "cites": [
+        "exp-ion",
+        "exp-flam",
+        "edu-dtu"
+      ],
+      "text": "He has 3 years 9 months of professional experience: Software Engineer at ION Trading from January 2023 to September 2026 (capital markets; Java, C++, C#/.NET, Angular and React), after an AR/VR internship at Flam in 2021–22 and a B.Tech in Mathematics and Computing from Delhi Technological University (8.32 CGPA). He is looking at SDE 2, SDE 3, Senior, Backend, Full Stack and Forward Deployed Engineer roles."
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "tags": [
+        "projects",
+        "project",
+        "built",
+        "build",
+        "side",
+        "portfolio",
+        "github",
+        "strongest",
+        "demo",
+        "demos",
+        "showcase",
+        "proud",
+        "made"
+      ],
+      "cites": [
+        "proj-flowsync",
+        "proj-reelinker",
+        "oss"
+      ],
+      "text": "His strongest projects are FlowSync Triage, an AI email-triage agent with a rules-only safety gate, claim check and human approval; Reelinker, a live invite-only beta that sends the link to everyone who asks for it in an Instagram reel’s comments, built and run by ten Claude agents; and a Blog Agent that writes in an author’s voice with approval checkpoints. Smaller builds include SplitMint (expense splitting with exact integer money), Aadat (a habit tracker with server-side streaks) and WhyFi AI (an AI financial copilot). He also has open-source patches to the ScyllaDB database drivers: one merged and two in review."
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "tags": [
+        "latency",
+        "performance",
+        "throughput",
+        "optimize",
+        "optimise",
+        "optimisation",
+        "optimization",
+        "fast",
+        "speed",
+        "lowlatency",
+        "concurrency",
+        "efficient",
+        "efficiency"
+      ],
+      "cites": [
+        "exp-ion",
+        "writing"
+      ],
+      "text": "Performance is one of his strengths. At ION Trading he built and optimised bulk trade processing at 400–500 trades/sec on a multithreaded backend, and optimised lookup services with concurrent radix and suffix trees, cutting lookup latency by 95% and moving up to 99% of read traffic off the database. He also writes about how large systems such as Kafka and Facebook’s cache are designed around their workload."
+    }
+  ]
 }

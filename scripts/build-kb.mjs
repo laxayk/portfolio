@@ -4,8 +4,12 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const site = JSON.parse(readFileSync(new URL('../src/content/site.json', import.meta.url), 'utf8'));
 const chunks = [];
-const add = (section, title, text, tags = []) => chunks.push({ id: `c${chunks.length}`, section, title, text, tags });
+const add = (section, title, text, tags = [], extra = {}) => chunks.push({ id: `c${chunks.length}`, section, title, text, tags, ...extra });
 
+
+// Pre-written, fact-checked topic summaries: broad questions ("system design", "why hire him") get a rounded answer
+// instead of a raw fragment. Every sentence is built from facts that are elsewhere in site.json.
+for (const t of site.topics) add(t.cites[0], t.title, t.text, t.tags, { topic: t.id, cites: t.cites });
 
 const p = site.person;
 add('top', 'About', `${p.summary} ${p.status}. Open to ${p.open_to}`, ['about', 'summary', 'available', 'hire']);
