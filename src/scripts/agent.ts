@@ -172,10 +172,18 @@ export function createAgent(opts: { form: HTMLFormElement; trace: HTMLElement; c
       return;
     }
 
-    // Tier 2: ask the model to write a rounded answer from these exact notes (the topic summary first, then the best
-    // supporting notes). The server re-checks every number and term. Anything wrong (no key, offline, slow, claim check
-    // fails) falls through to the written answer below, which is already a full explanation for topic questions.
-    const ids = [...(topic ? [topic.id] : []), ...hits.filter((h) => h.c.id !== topic?.id).map((h) => h.c.id)].slice(0, 6);
+    // Broad questions (system design, backend, AI, why hire, ...) get the vetted topic summary directly: every sentence in it
+    // was written from facts on this page, it is instant, and it cannot blend two facts the way a model sometimes does.
+    if (topic) {
+      line('<b>▸ claim_check</b><span>✓ every statement comes from verified facts on this page</span>');
+      show(paragraphs(topic.text), topic.cites!);
+      return;
+    }
+
+    // Tier 2, for specific factual questions: ask the model to phrase an answer from the best-matching notes. The server
+    // re-checks every number, term, verb and judgement word. Anything wrong (no key, offline, slow, check fails) falls
+    // through to the quoted answer below.
+    const ids = hits.map((h) => h.c.id).slice(0, 6);
     const wait = line('<b>▸ answer_from_notes</b><span>writing the answer…</span>');
     const ai = await askModel(q, ids);
     wait.remove();
@@ -186,11 +194,6 @@ export function createAgent(opts: { form: HTMLFormElement; trace: HTMLElement; c
       return;
     }
 
-    if (topic) {
-      line('<b>▸ claim_check</b><span>✓ written from verified facts on this page</span>');
-      show(paragraphs(topic.text), topic.cites!);
-      return;
-    }
     const top = hits.filter((h) => h.c.section === hits[0].c.section).slice(0, 2);
     const nums = (top.map((h) => h.c.text).join(' ').match(/\d[\d,.]*/g) || []).length;
     line(`<b>▸ claim_check</b><span>✓ quoted from source${nums ? `, ${nums} number${nums === 1 ? '' : 's'} verified` : ''}</span>`);
