@@ -28,10 +28,10 @@ function limited(ip: string): boolean {
 const SYSTEM = `You write answers about one person, Lakshay Kamra, for recruiters and engineers who are deciding whether to interview him.
 Use ONLY the numbered notes between <notes> tags. They are the only facts you have. A note marked [summary] is a vetted overview of a topic: build on it first.
 How to answer:
-- Start with a direct answer to the question in the first sentence ("Yes, ...", "He ...").
+- Open with a direct answer in the first sentence. Use "Yes, ..." only when the question is a yes/no question about a skill or fact; for open questions such as "why hire him" or "tell me about", start with "Lakshay ..." or "He ...".
 - Then explain with 2 or 3 concrete specifics from the notes (named systems, projects, numbers) so the reader can see the evidence. Write 3 to 5 sentences in total, about 60 to 110 words, as flowing prose with no lists or headings.
 - For broad questions such as system design, backend or AI, synthesise across the notes instead of quoting one. Do not mention articles or blog posts unless the question is about writing.
-- Plain, confident, specific language. No hype, no filler, no first person, third person only ("he").
+- Plain, specific language. Describe the evidence and let the reader judge: do not add praise or labels such as expert, proficient, deep, strong, excellent or skilled unless a note uses that word, and never add purposes, benefits or capabilities the notes do not state (for example what something was "used to support"). No hype, no filler, no first person, third person only ("he").
 Hard rules:
 - Copy every number, name and technical term exactly as written in the notes. Never add, round, infer or generalise beyond them. If a detail is not in the notes, leave it out.
 - If the notes do not answer the question at all, reply exactly: NO_ANSWER
@@ -68,6 +68,15 @@ function citeSections(answer: string, chosen: Chunk[]): string[] {
   return [...best.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id);
 }
 
+// Words that sound like judgement rather than evidence. If the model adds one the notes never use, the answer is rejected
+// and the page falls back to the vetted topic summary.
+const PRAISE = ['proficient', 'expert', 'expertise', 'deep', 'deeply', 'strong', 'excellent', 'exceptional', 'outstanding', 'skilled', 'talented', 'seasoned', 'extensive', 'world-class', 'passionate', 'rockstar', 'should be hired'];
+function addsPraise(answer: string, notes: string): boolean {
+  const a = answer.toLowerCase(), n = notes.toLowerCase();
+  return PRAISE.some((w) => new RegExp(`\\b${w}\\b`).test(a) && !new RegExp(`\\b${w}\\b`).test(n));
+}
+const tidy = (t: string) => t.replace(/[\u2010\u2011\u2012]/g, '-').replace(/(\d) %/g, '$1%').trim();
+
 export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   if (!env.GROQ_API_KEY) return json({ ok: false, reason: 'not-configured' });
   const origin = request.headers.get('origin');
@@ -99,8 +108,10 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
       headers: { 'content-type': 'application/json', authorization: `Bearer ${env.GROQ_API_KEY}` },
       body: JSON.stringify({
         model: env.GROQ_MODEL || 'openai/gpt-oss-20b',
-        temperature: 0,
-        max_tokens: 420,
+        temperature: 0.2,
+        max_tokens: 1500,
+        // gpt-oss models spend part of the budget on hidden reasoning; keep it short so the answer is never cut off.
+        ...((env.GROQ_MODEL || 'openai/gpt-oss-20b').includes('gpt-oss') ? { reasoning_effort: 'low' } : {}),
         messages: [
           { role: 'system', content: SYSTEM },
           { role: 'user', content: `<notes>\n${notes}\n</notes>\n\nQuestion: ${q}` },
@@ -108,9 +119,12 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
       }),
     });
     if (!res.ok) return json({ ok: false, reason: `model-${res.status}` });
-    const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-    const answer = (data.choices?.[0]?.message?.content || '').trim();
+    const data = (await res.json()) as { choices?: { message?: { content?: string }; finish_reason?: string }[] };
+    if (data.choices?.[0]?.finish_reason && data.choices[0].finish_reason !== 'stop') return json({ ok: false, reason: 'truncated' });
+    const answer = tidy(data.choices?.[0]?.message?.content || '');
     if (!answer || answer.includes('NO_ANSWER')) return json({ ok: false, reason: 'no-answer' });
+    if (answer.split(/\s+/).length < 15) return json({ ok: false, reason: 'too-short' });
+    if (addsPraise(answer, notes)) return json({ ok: false, reason: 'unsupported-praise' });
     if (!claimsHold(answer, notes)) return json({ ok: false, reason: 'claim-check' });
     return json({ ok: true, answer, sources: citeSections(answer, chosen) });
   } catch {
