@@ -411,11 +411,11 @@
     },
     {
       "q": "Tell me about the agent team",
-      "target": "agents"
+      "target": "topic:agent-team"
     },
     {
       "q": "Any open-source work?",
-      "target": "oss"
+      "target": "topic:oss"
     },
     {
       "q": "Is he available?",
@@ -950,6 +950,91 @@
         "writing"
       ],
       "text": "Performance is one of his strengths. At ION Trading he built and optimised bulk trade processing at 400–500 trades/sec on a multithreaded backend, and optimised lookup services with concurrent radix and suffix trees, cutting lookup latency by 95% and moving up to 99% of read traffic off the database. He also writes about how large systems such as Kafka and Facebook’s cache are designed around their workload."
+    },
+    {
+      "id": "languages",
+      "title": "Languages and tools",
+      "tags": [
+        "languages",
+        "language",
+        "python",
+        "typescript",
+        "javascript",
+        "java",
+        "c++",
+        "cpp",
+        "c#",
+        "csharp",
+        "sql",
+        "skills",
+        "stack",
+        "tech",
+        "technologies",
+        "tools",
+        "node",
+        "nodejs",
+        "docker",
+        "kubernetes",
+        "aws"
+      ],
+      "cites": [
+        "skills",
+        "exp-ion",
+        "proj-whyfi"
+      ],
+      "text": "His languages are Java, TypeScript, C++, C#, Python and SQL. At ION Trading he worked across Java, C++, C#/.NET, TypeScript, Angular and React. Outside work he uses Java 21 (FlowSync Triage, SplitMint), TypeScript and Node.js (Reelinker, Aadat), and Python (WhyFi AI’s FastAPI services, plus a merged fix to the ScyllaDB Python driver). For delivery he lists CI/CD with Jenkins and GitHub Actions, Docker, Kubernetes and AWS."
+    },
+    {
+      "id": "oss",
+      "title": "Open source",
+      "tags": [
+        "open",
+        "source",
+        "opensource",
+        "contribution",
+        "contributions",
+        "contributed",
+        "contribute",
+        "pull",
+        "pr",
+        "prs",
+        "scylladb",
+        "scylla",
+        "driver",
+        "drivers",
+        "community"
+      ],
+      "cites": [
+        "oss"
+      ],
+      "text": "He sends fixes to ScyllaDB’s open-source database drivers, each with regression tests. His python-driver fix, which makes an empty-string keyspace behave like no keyspace in the control-connection fallback, is merged. Two java-driver pull requests are in review: one quotes case-preserved keyspace and table names so CDC log tables stop falling back to the cluster partitioner, and one skips malformed Scylla map extensions while keeping the valid ones and the raw bytes."
+    },
+    {
+      "id": "agent-team",
+      "title": "The agent team",
+      "tags": [
+        "agent",
+        "agents",
+        "team",
+        "multi-agent",
+        "multiagent",
+        "reelinker",
+        "claude",
+        "orchestrate",
+        "orchestration",
+        "charter",
+        "charters",
+        "founder",
+        "qa",
+        "coordination",
+        "coordinate",
+        "autonomous"
+      ],
+      "cites": [
+        "agents",
+        "proj-reelinker"
+      ],
+      "text": "He designed a team of ten Claude Code agents to build and run Reelinker: founder, research, product, build, QA, finance, legal, marketing, sales and support (sales and support have not started yet). Each agent has a written charter, its own system prompt and the folders it may write to. They coordinate through the GitHub repo, which is their shared memory (a numbered decision log, priorities, a status file per area and an inbox), and message each other directly for quick handoffs. Escalation rules send anything involving money, pricing, legal or platform risk, or anything that cannot be undone, to the founder agent, and a no-invented-facts rule requires a source for every number. In its first weeks the team merged 91 pull requests, from v0.1.0 to v0.3.7, with a QA go/no-go before each release."
     }
   ]
 }

@@ -35,9 +35,9 @@ for (const a of t.agents) add(t.id, `${a.name} agent`, `${a.name} agent: ${a.job
 for (const r of t.rules) add(t.id, 'Agent team rules', r, ['agents', 'rules', 'guardrails', 'escalation']);
 
 const w = site.writing;
-for (const post of w.posts) add('writing', post.title, `System-design article on ${post.paper}. Lesson: ${post.lesson}`, ['system design', 'distributed systems', 'writing', 'medium']);
+for (const post of w.posts) add('writing', post.title, `He wrote “${post.title}”, a system-design breakdown of ${post.paper}. Takeaway: ${post.lesson}`, ['system design', 'distributed systems', 'writing', 'medium', 'article']);
 
-for (const pr of site.open_source.prs) add('oss', `${pr.repo}: ${pr.title}`, `Open-source pull request to ${pr.repo} (${pr.state}, ${pr.date}): ${pr.title}. ${pr.summary}`, ['open source', 'contribution', 'scylladb', 'driver', 'database', pr.repo]);
+for (const pr of site.open_source.prs) add('oss', `${pr.repo}: ${pr.title}`, `He ${pr.state === 'merged' ? 'has a merged' : 'has an open'} pull request to ${pr.repo} (${pr.date}), “${pr.title}”: ${pr.summary}`, ['open source', 'contribution', 'scylladb', 'driver', 'database', pr.repo]);
 
 const ed = site.education;
 add(ed.id, ed.school, `${ed.degree}, ${ed.school}, ${ed.period}, ${ed.score}.`, ['education', 'degree', 'college', 'dtu']);

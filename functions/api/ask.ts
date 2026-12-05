@@ -31,6 +31,7 @@ How to answer:
 - Open with a direct answer in the first sentence. Use "Yes, ..." only when the question is a yes/no question about a skill or fact; for open questions such as "why hire him" or "tell me about", start with "Lakshay ..." or "He ...".
 - Then explain with 2 or 3 concrete specifics from the notes (named systems, projects, numbers) so the reader can see the evidence. Write 3 to 5 sentences in total, about 60 to 110 words, as flowing prose with no lists or headings.
 - For broad questions such as system design, backend or AI, synthesise across the notes instead of quoting one. Do not mention articles or blog posts unless the question is about writing.
+- Use the notes' own verbs (built, optimised, designed, delivered, owned). Do not upgrade them (not engineered, redesigned, architected, leveraged).
 - Plain, specific language. Describe the evidence and let the reader judge: do not add praise or labels such as expert, proficient, deep, strong, excellent or skilled unless a note uses that word, and never add purposes, benefits or capabilities the notes do not state (for example what something was "used to support"). No hype, no filler, no first person, third person only ("he").
 Hard rules:
 - Copy every number, name and technical term exactly as written in the notes. Never add, round, infer or generalise beyond them. If a detail is not in the notes, leave it out.
@@ -68,12 +69,19 @@ function citeSections(answer: string, chosen: Chunk[]): string[] {
   return [...best.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id);
 }
 
-// Words that sound like judgement rather than evidence. If the model adds one the notes never use, the answer is rejected
-// and the page falls back to the vetted topic summary.
-const PRAISE = ['proficient', 'expert', 'expertise', 'deep', 'deeply', 'strong', 'excellent', 'exceptional', 'outstanding', 'skilled', 'talented', 'seasoned', 'extensive', 'world-class', 'passionate', 'rockstar', 'should be hired'];
-function addsPraise(answer: string, notes: string): boolean {
+// Things a fluent model adds that no note says: praise, invented purposes, and upgraded verbs. If the answer contains one
+// that the notes never use, it is rejected and the page falls back to the vetted topic summary.
+const EMBELLISH = [
+  // praise
+  'proficient', 'expert', 'expertise', 'deep', 'deeply', 'strong', 'excellent', 'exceptional', 'outstanding', 'skilled', 'talented', 'seasoned', 'extensive', 'world-class', 'passionate', 'should be hired',
+  // invented purposes and qualities
+  'to maintain', 'to ensure', 'to support', 'to enable', 'to guarantee', 'ensuring', 'enabling', 'heavy load', 'under load', 'real-time', 'scalab', 'robust', 'seamless', 'efficient', 'reliab', 'fault-toler', 'high availability', 'at scale', 'mission-critical', 'production-grade', 'enterprise',
+  // upgraded verbs
+  'redesigned', 'engineered', 'architected', 'spearheaded', 'pioneered', 'leveraged', 'transformed', 'revolution', 'drove', 'championed',
+];
+function addsEmbellishment(answer: string, notes: string): boolean {
   const a = answer.toLowerCase(), n = notes.toLowerCase();
-  return PRAISE.some((w) => new RegExp(`\\b${w}\\b`).test(a) && !new RegExp(`\\b${w}\\b`).test(n));
+  return EMBELLISH.some((w) => a.includes(w) && !n.includes(w));
 }
 const tidy = (t: string) => t.replace(/[\u2010\u2011\u2012]/g, '-').replace(/(\d) %/g, '$1%').trim();
 
@@ -124,7 +132,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     const answer = tidy(data.choices?.[0]?.message?.content || '');
     if (!answer || answer.includes('NO_ANSWER')) return json({ ok: false, reason: 'no-answer' });
     if (answer.split(/\s+/).length < 15) return json({ ok: false, reason: 'too-short' });
-    if (addsPraise(answer, notes)) return json({ ok: false, reason: 'unsupported-praise' });
+    if (addsEmbellishment(answer, notes)) return json({ ok: false, reason: 'embellished' });
     if (!claimsHold(answer, notes)) return json({ ok: false, reason: 'claim-check' });
     return json({ ok: true, answer, sources: citeSections(answer, chosen) });
   } catch {

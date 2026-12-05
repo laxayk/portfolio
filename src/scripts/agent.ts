@@ -43,6 +43,8 @@ const toolFor = (section: string) => SECTION_TOOL[section] || SECTION_TOOL[secti
 
 const LABELS: Record<string, string> = { 'exp-ion': 'ION Trading', 'exp-flam': 'Flam', 'ai-rct': 'AI trial', agents: 'Agent team', oss: 'Open source', writing: 'Writing', skills: 'Skills', contact: 'Availability', top: 'About', 'edu-dtu': 'Education', 'research-rl': 'Research', 'proj-flowsync': 'FlowSync Triage', 'proj-reelinker': 'Reelinker', 'proj-whyfi': 'WhyFi AI', 'proj-blog': 'Blog Agent', 'proj-aadat': 'Aadat', 'proj-splitmint': 'SplitMint' };
 const label = (id: string) => LABELS[id] || id;
+// Words that appear in many questions and say little about the topic: "experience with AI" is about AI, not experience.
+const GENERIC = new Set(['experience', 'work', 'built', 'build', 'made', 'good', 'best', 'team', 'support', 'test', 'tests', 'production', 'review', 'reviews', 'own', 'owns', 'design', 'designs', 'years', 'api', 'apis', 'server', 'cache', 'strongest', 'proud', 'show']);
 const paragraphs = (t: string) => t.split(/\n{2,}/).map((x) => escapeHtml(x.trim())).filter(Boolean).join('<br /><br />');
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
@@ -84,7 +86,7 @@ export function createAgent(opts: { form: HTMLFormElement; trace: HTMLElement; c
       // A topic summary wins when the visitor's own words match its tags ("system design", "backend", "hire").
       if (c.topic) {
         let m = 0;
-        for (const t of tok(q)) if (tagTokens[i].has(t) || (t.length > 3 && [...tagTokens[i]].some((x) => x.startsWith(t) || t.startsWith(x)))) m++;
+        for (const t of tok(q)) if (tagTokens[i].has(t) || (t.length > 3 && [...tagTokens[i]].some((x) => x.startsWith(t) || t.startsWith(x)))) m += GENERIC.has(t) ? 0.35 : 1;
         s += m * 4;
       }
       // A suggested question knows which section (or topic) answers it: pin that first.
