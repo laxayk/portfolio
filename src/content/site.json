@@ -893,14 +893,31 @@
         "education",
         "degree",
         "college",
-        "university"
+        "university",
+        "companies",
+        "company",
+        "employer",
+        "employers",
+        "employment",
+        "employed",
+        "jobs",
+        "job",
+        "previous",
+        "past",
+        "roles",
+        "role",
+        "history",
+        "resume",
+        "cv",
+        "worked",
+        "internship"
       ],
       "cites": [
         "exp-ion",
         "exp-flam",
         "edu-dtu"
       ],
-      "text": "He has 3 years 9 months of professional experience: Software Engineer at ION Trading from January 2023 to September 2026 (capital markets; Java, C++, C#/.NET, Angular and React), after an AR/VR internship at Flam in 2021–22 and a B.Tech in Mathematics and Computing from Delhi Technological University (8.32 CGPA). He is looking at SDE 2, SDE 3, Senior, Backend, Full Stack and Forward Deployed Engineer roles."
+      "text": "He has 3 years 9 months of professional experience at two companies: Software Engineer at ION Trading from January 2023 to September 2026 (capital markets; Java, C++, C#/.NET, Angular and React), and an AR/VR App Developer internship at Flam in 2021–22. He holds a B.Tech in Mathematics and Computing from Delhi Technological University (8.32 CGPA). He is looking at SDE 2, SDE 3, Senior, Backend, Full Stack and Forward Deployed Engineer roles."
     },
     {
       "id": "projects",

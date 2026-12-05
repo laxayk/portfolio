@@ -88,6 +88,8 @@ export function createAgent(opts: { form: HTMLFormElement; trace: HTMLElement; c
         let m = 0;
         for (const t of tok(q)) if (tagTokens[i].has(t) || (t.length > 3 && [...tagTokens[i]].some((x) => x.startsWith(t) || t.startsWith(x)))) m += GENERIC.has(t) ? 0.35 : 1;
         s += m * 4;
+        // A summary only competes when the question really uses its topic words; otherwise a specific note should answer.
+        if (m < 1) s *= 0.25;
       }
       // A suggested question knows which section (or topic) answers it: pin that first.
       if (boostSection && (boostSection === `topic:${c.topic}` || (!boostSection.startsWith('topic:') && c.section === boostSection && !c.topic))) s += 20;
