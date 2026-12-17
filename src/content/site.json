@@ -167,7 +167,7 @@
         "Hybrid retrieval: pgvector similarity plus Postgres full-text, merged by reciprocal rank, always filtered to the signed-in user's current documents; local multilingual-e5-small embeddings.",
         "PDF tables are rebuilt as rows and kept whole, with the header repeated in every chunk; newer versions of a document replace older ones in one transaction, and delete means gone.",
         "Real-model evaluation on 5 public documents and 20 cases: 7 of 7 unanswerable questions refused, 100% of citations verified. Documents are treated as untrusted: an injected 'ignore previous instructions' line was flagged, not obeyed.",
-        "Live on Railway (web, API and Postgres as three services); CI with typecheck, lint and tests; built from a 40-ticket board with QA findings and a decision register."
+        "Deployed on Railway (web, API and Postgres as three services); CI with typecheck, lint and tests; built from a 40-ticket board with QA findings and a decision register."
       ],
       "stack": [
         "TypeScript",
@@ -1108,7 +1108,7 @@
         "proj-lumen",
         "proj-flowsync"
       ],
-      "text": "Yes. Lumen is a document-chat app he built from scratch, with no RAG framework: hybrid retrieval (pgvector plus Postgres full-text, merged by reciprocal rank) over local embeddings, a relevance gate that refuses before the model is called, and server-side checks that every cited quote appears verbatim in the user’s own passages. It is live on Railway and its code is public. FlowSync Triage uses the same idea on support mail: a claim check flags any number a draft cannot source."
+      "text": "Yes. Lumen is a document-chat app he built from scratch, with no RAG framework: hybrid retrieval (pgvector plus Postgres full-text, merged by reciprocal rank) over local embeddings, a relevance gate that refuses before the model is called, and server-side checks that every cited quote appears verbatim in the user’s own passages. It is deployed on Railway and its code is public. FlowSync Triage uses the same idea on support mail: a claim check flags any number a draft cannot source."
     }
   ]
 }
