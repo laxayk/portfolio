@@ -158,6 +158,33 @@
       "accent": "#7aa2ff"
     },
     {
+      "id": "proj-lumen",
+      "name": "Lumen",
+      "kind": "RAG app · documents you can check",
+      "tagline": "Chat with your documents, with sources you can check. Built from scratch, no RAG framework.",
+      "points": [
+        "A wrong answer is worse than no answer: a relevance gate refuses before the model is called, and every cited quote must appear verbatim in a passage the user owns, or the answer becomes a refusal.",
+        "Hybrid retrieval: pgvector similarity plus Postgres full-text, merged by reciprocal rank, always filtered to the signed-in user's current documents; local multilingual-e5-small embeddings.",
+        "PDF tables are rebuilt as rows and kept whole, with the header repeated in every chunk; newer versions of a document replace older ones in one transaction, and delete means gone.",
+        "Real-model evaluation on 5 public documents and 20 cases: 7 of 7 unanswerable questions refused, 100% of citations verified. Documents are treated as untrusted: an injected 'ignore previous instructions' line was flagged, not obeyed.",
+        "Live on Railway (web, API and Postgres as three services); CI with typecheck, lint and tests; built from a 40-ticket board with QA findings and a decision register."
+      ],
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Tailwind",
+        "Express",
+        "PostgreSQL + pgvector",
+        "Local embeddings",
+        "Groq (OpenAI-compatible)",
+        "Docker"
+      ],
+      "repo": "https://github.com/laxayk/lumen",
+      "live": "https://lumen-web.up.railway.app",
+      "note": "Built for the Virallens take-home. The free Groq key has tight rate limits, so the live demo may ask you to wait.",
+      "accent": "#3ddc97"
+    },
+    {
       "id": "proj-reelinker",
       "name": "Reelinker",
       "kind": "Product · invite-only beta",
@@ -404,6 +431,10 @@
     {
       "q": "What has he built with AI?",
       "target": "topic:ai"
+    },
+    {
+      "q": "Has he built RAG?",
+      "target": "topic:rag"
     },
     {
       "q": "How strong is his backend?",
@@ -760,7 +791,8 @@
         "ai-rct",
         "proj-flowsync",
         "agents",
-        "proj-blog"
+        "proj-blog",
+        "proj-lumen"
       ],
       "text": "AI is a real part of how he builds, in three ways. First, as a tool: he uses Claude Code daily at ION, and in ION’s internal randomised trial the same scope took 20 hours with AI versus 60 without. Second, as guarded agents: FlowSync Triage runs rules before the model, validates the model’s JSON with a keyword fallback, gives the agent read-only tools, checks claims against sources and requires human approval before anything is sent. Third, as an orchestrator of agents: Reelinker is built and run by ten Claude Code agents with written charters, shared memory in the GitHub repo and escalation rules, and his Blog Agent drafts posts in an author’s voice with approval checkpoints. The chat on this page is built the same way, answering only from verified facts."
     },
@@ -939,10 +971,11 @@
       ],
       "cites": [
         "proj-flowsync",
+        "proj-lumen",
         "proj-reelinker",
         "oss"
       ],
-      "text": "His strongest projects are FlowSync Triage, an AI email-triage agent with a rules-only safety gate, claim check and human approval; Reelinker, a live invite-only beta that sends the link to everyone who asks for it in an Instagram reel’s comments, built and run by ten Claude agents; and a Blog Agent that writes in an author’s voice with approval checkpoints. Smaller builds include SplitMint (expense splitting with exact integer money), Aadat (a habit tracker with server-side streaks) and WhyFi AI (an AI financial copilot). He also has open-source patches to the ScyllaDB database drivers: one merged and two in review."
+      "text": "His strongest projects are FlowSync Triage, an AI email-triage agent with a rules-only safety gate, claim check and human approval; Lumen, a document-chat app built from scratch without a RAG framework, that refuses to answer unless every citation is verified in the user’s own documents; Reelinker, a live invite-only beta that sends the link to everyone who asks for it in an Instagram reel’s comments, built and run by ten Claude agents; and a Blog Agent that writes in an author’s voice with approval checkpoints. Smaller builds include SplitMint (expense splitting with exact integer money), Aadat (a habit tracker with server-side streaks) and WhyFi AI (an AI financial copilot). He also has open-source patches to the ScyllaDB database drivers: one merged and two in review."
     },
     {
       "id": "performance",
@@ -1052,6 +1085,30 @@
         "proj-reelinker"
       ],
       "text": "He designed a team of ten Claude Code agents to build and run Reelinker: founder, research, product, build, QA, finance, legal, marketing, sales and support (sales and support have not started yet). Each agent has a written charter, its own system prompt and the folders it may write to. They coordinate through the GitHub repo, which is their shared memory (a numbered decision log, priorities, a status file per area and an inbox), and message each other directly for quick handoffs. Escalation rules send anything involving money, pricing, legal or platform risk, or anything that cannot be undone, to the founder agent, and a no-invented-facts rule requires a source for every number. In its first weeks the team merged 91 pull requests, from v0.1.0 to v0.3.7, with a QA go/no-go before each release."
+    },
+    {
+      "id": "rag",
+      "title": "RAG and document chat",
+      "tags": [
+        "rag",
+        "retrieval",
+        "document",
+        "documents",
+        "chat",
+        "pgvector",
+        "embeddings",
+        "vector",
+        "lumen",
+        "citations",
+        "hallucination",
+        "grounded",
+        "search"
+      ],
+      "cites": [
+        "proj-lumen",
+        "proj-flowsync"
+      ],
+      "text": "Yes. Lumen is a document-chat app he built from scratch, with no RAG framework: hybrid retrieval (pgvector plus Postgres full-text, merged by reciprocal rank) over local embeddings, a relevance gate that refuses before the model is called, and server-side checks that every cited quote appears verbatim in the user’s own passages. It is live on Railway and its code is public. FlowSync Triage uses the same idea on support mail: a claim check flags any number a draft cannot source."
     }
   ]
 }
